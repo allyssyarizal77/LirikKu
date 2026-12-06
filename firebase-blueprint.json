@@ -1,0 +1,365 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Studio user profile and RBAC role record with PDPA 2010 consent.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID or demo persona ID"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Admin", "Songwriter", "Collaborator", "Viewer"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Disabled"]
+        },
+        "pdpaAccepted": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "role",
+        "status",
+        "pdpaAccepted",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "A songwriting project containing musical metadata, bounded tags, structured lyric sections, and sharing ACLs.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "genre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "keyRoot": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "keyMode": {
+          "type": "string",
+          "enum": ["", "major", "minor"]
+        },
+        "bpm": {
+          "type": "number"
+        },
+        "timeSignature": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "language": {
+          "type": "string",
+          "enum": ["English", "Bahasa Malaysia", "Bahasa Melayu", "Mixed", "Bilingual"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "In Progress", "Completed"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded up to 10 tags"
+        },
+        "sections": {
+          "type": "array",
+          "description": "Bounded up to 30 structured lyric sections"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sharedWithUids": {
+          "type": "array",
+          "description": "Bounded up to 20 collaborator UIDs"
+        },
+        "editorUids": {
+          "type": "array",
+          "description": "Bounded up to 20 editor UIDs"
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "genre",
+        "status",
+        "language",
+        "timeSignature",
+        "tags",
+        "sections",
+        "ownerId",
+        "ownerName",
+        "sharedWithUids",
+        "editorUids",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SongRevision": {
+      "title": "SongRevision",
+      "description": "Revision history entry inside a song subcollection.",
+      "type": "object",
+      "properties": {
+        "songId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["songId", "summary", "authorId", "authorName", "isDemo", "createdAt"]
+    },
+    "SongShare": {
+      "title": "SongShare",
+      "description": "Explicit collaboration share record linking a song owner and collaborator with Editor or Viewer access.",
+      "type": "object",
+      "properties": {
+        "songId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "songTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "targetUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "targetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "access": {
+          "type": "string",
+          "enum": ["Editor", "Viewer"]
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "songId",
+        "songTitle",
+        "ownerId",
+        "ownerName",
+        "targetUid",
+        "targetEmail",
+        "targetName",
+        "access",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted registry of studio administrator UIDs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "PersonaMapping": {
+      "title": "PersonaMapping",
+      "description": "Admin mapping of a demo persona to a test email or Firebase UID.",
+      "type": "object",
+      "properties": {
+        "personaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "personaName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Admin", "Songwriter", "Collaborator", "Viewer"]
+        },
+        "mappedTarget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mappedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["personaId", "personaName", "role", "mappedTarget", "mappedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and RBAC role assignments"
+    },
+    "/songs/{songId}": {
+      "schema": { "$ref": "#/entities/Song" },
+      "description": "Songwriting projects owned by songwriters and optionally shared with collaborators"
+    },
+    "/songs/{songId}/revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/SongRevision" },
+      "description": "Revision history entries scoped to a parent song"
+    },
+    "/shares/{shareId}": {
+      "schema": { "$ref": "#/entities/SongShare" },
+      "description": "Explicit song collaboration share records"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator UIDs"
+    },
+    "/personaMappings/{personaId}": {
+      "schema": { "$ref": "#/entities/PersonaMapping" },
+      "description": "Admin persona-to-account test mappings"
+    }
+  }
+}

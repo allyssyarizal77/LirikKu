@@ -1,0 +1,6 @@
+{
+  "name": "LirikKu — Songwriting Studio",
+  "description": "One organised place for your lyrics, song structure, musical metadata, and studio collaboration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LirikKu — Shared with me</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#2d3449",
+            "secondary": "#c0c1ff",
+            "on-primary-fixed": "#2a1700",
+            "error": "#ffb4ab",
+            "status-completed": "#10B981",
+            "tertiary": "#8fd5ff",
+            "surface": "#0b1326",
+            "background": "#0b1326",
+            "error-container": "#93000a",
+            "surface-container": "#171f33",
+            "secondary-fixed": "#e1e0ff",
+            "on-secondary": "#1000a9",
+            "on-primary-fixed-variant": "#653e00",
+            "on-background": "#dae2fd",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "primary": "#ffc174",
+            "outline": "#a08e7a",
+            "surface-container-low": "#131b2e",
+            "on-tertiary": "#00344a",
+            "on-surface": "#dae2fd",
+            "primary-container": "#f59e0b",
+            "on-tertiary-container": "#004966",
+            "on-error": "#690005",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-container": "#b0b2ff",
+            "tertiary-container": "#1abdff",
+            "on-tertiary-fixed": "#001e2d",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "outline-variant": "#534434",
+            "status-draft": "#94A3B8",
+            "on-primary": "#472a00",
+            "on-primary-container": "#613b00",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed": "#07006c",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-container-lowest": "#060e20",
+            "inverse-primary": "#855300",
+            "surface-container-high": "#222a3d",
+            "surface-dim": "#0b1326",
+            "secondary-fixed-dim": "#c0c1ff",
+            "secondary-container": "#3131c0",
+            "on-surface-variant": "#d8c3ad",
+            "status-in-progress": "#F59E0B",
+            "primary-fixed": "#ffddb8",
+            "primary-fixed-dim": "#ffb95f",
+            "inverse-on-surface": "#283044",
+            "surface-bright": "#31394d",
+            "surface-tint": "#ffb95f",
+            "surface-variant": "#2d3449",
+            "tertiary-fixed-dim": "#7fd0ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "display-lg-mobile": ["Epilogue"],
+            "headline-sm": ["Epilogue"],
+            "headline-lg-mobile": ["Epilogue"],
+            "body-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "headline-lg": ["Epilogue"],
+            "display-lg": ["Epilogue"],
+            "headline-md": ["Epilogue"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .ambient-studio-bg {
+      background-color: #0b1326;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(192, 193, 255, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(143, 213, 255, 0.05) 0%, transparent 50%);
+    }
+    .glass-card {
+      background: rgba(23, 31, 51, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px -8px rgba(2, 6, 23, 0.55);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+  </style>
+</head>
+<body class="ambient-studio-bg text-on-background font-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- SideNavBar (Desktop & Tablet) -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md border-r border-outline-variant/30 dark:border-outline-variant/30 shadow-sm dark:shadow-sm shrink-0 z-30">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">lyrics</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface leading-none">LirikKu</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-1">Songwriting Studio</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary transition-all duration-200 shadow-sm flex items-center justify-center gap-2" type="button">
+<span>+ New Song</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+<span>Songs</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-primary dark:text-primary font-bold bg-surface-container-high/60 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Shared with me</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span>Admin Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Admin Demo Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar User Footer -->
+<div class="pt-4 border-t border-outline-variant/30 flex items-center gap-3 px-2">
+<img alt="Aisyah Rahman" class="w-9 h-9 rounded-full object-cover border border-outline-variant/40 shrink-0" data-alt="Portrait of Aisyah Rahman, a Malaysian female songwriter in a dimly lit modern recording studio, warm amber rim lighting against deep slate-indigo shadows, calm creative expression, editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdlcxYyz5rd4kKtZYYt1Py3kROQCJJ1ZaeW4_l9JFj_m0lCSE879Ry1QIRb4iNEHRZAB5LpMjS8NTLpzkdT4sNiDZU-hmH1vklBOsVUVZvXQ-XTf1p2trfSjghZp3MEjuAcuuXKlBxIgfjOM-VjCBYNujIcv9SZBzG7IfEOqcczaFHqyw4KHuM7RuDV7PwprlRKx8rGMKM-s0CPbR7ug78GtNNnNXFSCtdGAL0cQO5"/>
+<div class="min-w-0">
+<p class="text-label-md font-label-md text-on-surface truncate">Aisyah Rahman</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Lyricist · Kuala Lumpur</p>
+</div>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-6 py-3 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md shadow-sm dark:shadow-sm">
+<!-- Left: Mobile Brand + Search Bar -->
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="md:hidden text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface">LirikKu</div>
+<div class="relative flex-1 hidden sm:block">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-4 py-2 rounded-lg bg-surface-container-low/80 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all duration-200" placeholder="Search studio songs, lyrics, or collaborators..." type="text"/>
+</div>
+</div>
+<!-- Right: Notifications & Profile -->
+<div class="flex items-center gap-3">
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high/50 hover:text-on-surface transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-primary-container absolute top-2 right-2"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Aisyah Rahman" class="w-8 h-8 rounded-full object-cover border border-outline-variant/40" data-alt="Portrait of Aisyah Rahman, a Malaysian female songwriter in a dimly lit modern recording studio, warm amber rim lighting against deep slate-indigo shadows, calm creative expression, editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGoYqFDHM3zz-pnbOpoIwgkKDQxMPfX0CLsIFYJ3J6V_2TdPIfx_hO1-uhntla0qTYFUqyb4tJbO4_GLLs5Bdu4UwdVzPVX6Nd8KpxoQrB7IGA24qzIXnGHJcPu9fXuTjFfyJlP0X1oRfcv4EHCTQvAyrvDY_9xe8bwIuwAmttl4Ijum_DLYPzHzfWaaf2cT5qAkXkpkHY9arJ0otbiYjn2dakaiawtP3xXtsuGZhJ"/>
+<span class="hidden lg:inline text-label-md font-label-md text-on-surface">Aisyah Rahman</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-space-lg">
+<!-- 1) Page Header -->
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface tracking-tight">Shared with me</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Songs shared with you by fellow songwriters for collaboration or review.</p>
+</div>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">group</span>
+<span id="song-count-label">4 shared songs</span>
+</div>
+</section>
+<!-- 2) Search and Filter Bar -->
+<section class="glass-card rounded-xl p-4 flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[200px]">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-4 py-2 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all duration-200" id="filter-search" placeholder="Search title or genre..." type="text"/>
+</div>
+<!-- Filter Controls -->
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Genre Dropdown -->
+<select aria-label="Filter by Genre" class="px-3 py-2 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-genre">
+<option value="all">All Genres</option>
+<option value="Pop">Pop</option>
+<option value="Indie R&amp;B">Indie R&amp;B</option>
+<option value="Ballad">Ballad</option>
+<option value="R&amp;B">R&amp;B</option>
+</select>
+<!-- Status Dropdown -->
+<select aria-label="Filter by Status" class="px-3 py-2 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-status">
+<option value="all">Status: All</option>
+<option value="Draft">Draft</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+<!-- Access Level Filter -->
+<select aria-label="Filter by Access Level" class="px-3 py-2 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-access">
+<option value="all">Access: All</option>
+<option value="Editor">Editor</option>
+<option value="Viewer">Viewer</option>
+</select>
+<!-- Sort Dropdown -->
+<select aria-label="Sort songs" class="px-3 py-2 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" id="filter-sort">
+<option value="recent">Recently updated</option>
+<option value="title">Title (A–Z)</option>
+<option value="bpm">Tempo (BPM)</option>
+</select>
+<!-- Grid / List View Toggle -->
+<div aria-label="View mode" class="flex items-center p-1 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/30" role="group">
+<button aria-pressed="true" class="p-1.5 rounded bg-surface-container-high text-primary transition-all duration-200" id="btn-grid-view" title="Grid view" type="button">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button aria-pressed="false" class="p-1.5 rounded text-on-surface-variant hover:text-on-surface transition-all duration-200" id="btn-list-view" title="List view" type="button">
+<span class="material-symbols-outlined text-[18px]">view_list</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 3) 2-Column Grid of Glassmorphic Shared Song Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-space-md" id="songs-container">
+<!-- Card 1: Neon Highway -->
+<article class="song-card glass-card rounded-xl p-space-lg flex flex-col justify-between gap-4 transition-all duration-200" data-access="Editor" data-bpm="118" data-genre="Pop" data-status="In Progress" data-title="Neon Highway">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Neon Highway</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Pop · A major · 118 BPM</p>
+</div>
+<!-- Status Badge: In Progress -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-status-in-progress/15 border border-status-in-progress/30 text-status-in-progress text-label-md font-label-md shrink-0">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>In Progress</span>
+</span>
+</div>
+<!-- Owner & Access Row -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+<span>Owner: <strong class="text-on-surface font-semibold">Daniel Lim</strong></span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-primary/15 border border-primary/30 text-primary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+<span>Editor</span>
+</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Updated 1 Dec 2026, 9:14 pm</span>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md hover:bg-primary transition-all duration-200 inline-flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Edit Song</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Senja di KL -->
+<article class="song-card glass-card rounded-xl p-space-lg flex flex-col justify-between gap-4 transition-all duration-200" data-access="Editor" data-bpm="88" data-genre="Indie R&amp;B" data-status="In Progress" data-title="Senja di KL">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Senja di KL</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Indie R&amp;B · F# minor · 88 BPM</p>
+</div>
+<!-- Status Badge: In Progress -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-status-in-progress/15 border border-status-in-progress/30 text-status-in-progress text-label-md font-label-md shrink-0">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>In Progress</span>
+</span>
+</div>
+<!-- Owner & Access Row -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+<span>Owner: <strong class="text-on-surface font-semibold">Daniel Lim</strong></span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-primary/15 border border-primary/30 text-primary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+<span>Editor</span>
+</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Updated 29 Nov 2026, 4:30 pm</span>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md hover:bg-primary transition-all duration-200 inline-flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Edit Song</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Hujan di Kota -->
+<article class="song-card glass-card rounded-xl p-space-lg flex flex-col justify-between gap-4 transition-all duration-200" data-access="Viewer" data-bpm="72" data-genre="Ballad" data-status="Completed" data-title="Hujan di Kota">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Hujan di Kota</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ballad · D minor · 72 BPM</p>
+</div>
+<!-- Status Badge: Completed -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-status-completed/15 border border-status-completed/30 text-status-completed text-label-md font-label-md shrink-0">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+<!-- Owner & Access Row -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+<span>Owner: <strong class="text-on-surface font-semibold">Priya Nair</strong></span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-on-surface-variant text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Viewer</span>
+</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Updated 24 Nov 2026, 11:05 am</span>
+<button class="px-4 py-2 rounded-lg bg-surface-container-high/70 border border-outline-variant/40 text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all duration-200 inline-flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>View Details</span>
+</button>
+</div>
+</article>
+<!-- Card 4: Malam Ini -->
+<article class="song-card glass-card rounded-xl p-space-lg flex flex-col justify-between gap-4 transition-all duration-200" data-access="Viewer" data-bpm="84" data-genre="R&amp;B" data-status="In Progress" data-title="Malam Ini">
+<div class="flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Malam Ini</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">R&amp;B · F# minor · 84 BPM</p>
+</div>
+<!-- Status Badge: In Progress -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-status-in-progress/15 border border-status-in-progress/30 text-status-in-progress text-label-md font-label-md shrink-0">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>In Progress</span>
+</span>
+</div>
+<!-- Owner & Access Row -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+<span>Owner: <strong class="text-on-surface font-semibold">Daniel Lim</strong></span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-on-surface-variant text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span>Viewer</span>
+</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-3 pt-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Updated 18 Nov 2026, 8:42 pm</span>
+<button class="px-4 py-2 rounded-lg bg-surface-container-high/70 border border-outline-variant/40 text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all duration-200 inline-flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>View Details</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden glass-card rounded-xl p-10 text-center flex-col items-center justify-center gap-3" id="empty-state">
+<span class="material-symbols-outlined text-[36px] text-on-surface-variant">search_off</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">No matching shared songs</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Try adjusting your search query or clearing the active filters.</p>
+</div>
+</main>
+</div>
+</div>
+<!-- Mobile BottomNavBar (md:hidden, no border-t) -->
+<nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container/85 backdrop-blur-md shadow-lg px-2 py-2 flex items-center justify-around">
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+<span class="text-label-sm font-label-sm">Songs</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center gap-0.5 px-2 py-1 text-primary font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-label-sm font-label-sm">Shared with me</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span class="text-label-sm font-label-sm">Admin Users</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span class="text-label-sm font-label-sm">Admin Demo Data</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 px-2 py-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const searchInput = document.getElementById('filter-search');
+      const genreSelect = document.getElementById('filter-genre');
+      const statusSelect = document.getElementById('filter-status');
+      const accessSelect = document.getElementById('filter-access');
+      const songsContainer = document.getElementById('songs-container');
+      const emptyState = document.getElementById('empty-state');
+      const countLabel = document.getElementById('song-count-label');
+      const gridBtn = document.getElementById('btn-grid-view');
+      const listBtn = document.getElementById('btn-list-view');
+      const cards = Array.from(document.querySelectorAll('.song-card'));
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const genre = genreSelect.value;
+        const status = statusSelect.value;
+        const access = accessSelect.value;
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const title = card.dataset.title.toLowerCase();
+          const cardGenre = card.dataset.genre;
+          const cardStatus = card.dataset.status;
+          const cardAccess = card.dataset.access;
+
+          const matchesSearch = !query || title.includes(query) || cardGenre.toLowerCase().includes(query);
+          const matchesGenre = genre === 'all' || cardGenre === genre;
+          const matchesStatus = status === 'all' || cardStatus === status;
+          const matchesAccess = access === 'all' || cardAccess === access;
+
+          if (matchesSearch && matchesGenre && matchesStatus && matchesAccess) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        countLabel.textContent = `${visibleCount} shared ${visibleCount === 1 ? 'song' : 'songs'}`;
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      genreSelect.addEventListener('change', applyFilters);
+      statusSelect.addEventListener('change', applyFilters);
+      accessSelect.addEventListener('change', applyFilters);
+
+      gridBtn.addEventListener('click', () => {
+        songsContainer.classList.remove('grid-cols-1');
+        songsContainer.classList.add('grid-cols-1', 'md:grid-cols-2');
+        gridBtn.classList.add('bg-surface-container-high', 'text-primary');
+        gridBtn.classList.remove('text-on-surface-variant');
+        listBtn.classList.remove('bg-surface-container-high', 'text-primary');
+        listBtn.classList.add('text-on-surface-variant');
+        gridBtn.setAttribute('aria-pressed', 'true');
+        listBtn.setAttribute('aria-pressed', 'false');
+      });
+
+      listBtn.addEventListener('click', () => {
+        songsContainer.classList.remove('md:grid-cols-2');
+        songsContainer.classList.add('grid-cols-1');
+        listBtn.classList.add('bg-surface-container-high', 'text-primary');
+        listBtn.classList.remove('text-on-surface-variant');
+        gridBtn.classList.remove('bg-surface-container-high', 'text-primary');
+        gridBtn.classList.add('text-on-surface-variant');
+        listBtn.setAttribute('aria-pressed', 'true');
+        gridBtn.setAttribute('aria-pressed', 'false');
+      });
+    })();
+  </script>
+</body></html>

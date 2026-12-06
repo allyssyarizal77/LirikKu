@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LirikKu — Neon Highway</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#171f33",
+            "tertiary-container": "#1abdff",
+            "status-in-progress": "#F59E0B",
+            "secondary-fixed-dim": "#c0c1ff",
+            "on-primary-fixed": "#2a1700",
+            "primary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#001e2d",
+            "surface-dim": "#0b1326",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#f59e0b",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-tint": "#ffb95f",
+            "surface-container-low": "#131b2e",
+            "on-primary-fixed-variant": "#653e00",
+            "on-secondary-container": "#b0b2ff",
+            "on-primary": "#472a00",
+            "inverse-on-surface": "#283044",
+            "on-primary-container": "#613b00",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-fixed": "#07006c",
+            "surface": "#0b1326",
+            "secondary-fixed": "#e1e0ff",
+            "on-error": "#690005",
+            "surface-container-highest": "#2d3449",
+            "on-surface-variant": "#d8c3ad",
+            "secondary": "#c0c1ff",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "background": "#0b1326",
+            "on-tertiary": "#00344a",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#7fd0ff",
+            "status-completed": "#10B981",
+            "surface-container-high": "#222a3d",
+            "on-secondary": "#1000a9",
+            "inverse-primary": "#855300",
+            "on-surface": "#dae2fd",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "tertiary": "#8fd5ff",
+            "outline": "#a08e7a",
+            "surface-bright": "#31394d",
+            "secondary-container": "#3131c0",
+            "on-tertiary-container": "#004966",
+            "primary-fixed": "#ffddb8",
+            "error-container": "#93000a",
+            "primary": "#ffc174",
+            "surface-container-lowest": "#060e20",
+            "outline-variant": "#534434",
+            "surface-variant": "#2d3449",
+            "on-background": "#dae2fd",
+            "status-draft": "#94A3B8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Manrope"],
+            "headline-md": ["Epilogue"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Epilogue"],
+            "headline-lg-mobile": ["Epilogue"],
+            "body-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "headline-sm": ["Epilogue"],
+            "headline-lg": ["Epilogue"],
+            "display-lg-mobile": ["Epilogue"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .studio-glow {
+      background-image:
+        radial-gradient(ellipse 60% 45% at 20% 0%, rgba(245, 158, 11, 0.08), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 85% 15%, rgba(192, 193, 255, 0.07), transparent 70%);
+    }
+    textarea::-webkit-scrollbar {
+      width: 6px;
+    }
+    textarea::-webkit-scrollbar-thumb {
+      background: rgba(216, 195, 173, 0.2);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen studio-glow antialiased selection:bg-primary-container/30 selection:text-on-surface">
+<!-- Top Action Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container/75 backdrop-blur-md shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+<!-- Left: Back + Song Title + Status -->
+<div class="flex items-center gap-3 sm:gap-4 min-w-0">
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high/50 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/30 transition-all duration-200 font-label-lg text-label-lg shrink-0" href="#songs">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span class="hidden sm:inline">Back to Songs</span>
+</a>
+<div class="h-5 w-px bg-outline-variant/30 hidden sm:block"></div>
+<h1 class="font-headline-md text-headline-md text-on-surface truncate" id="header-song-title">Neon Highway</h1>
+<!-- Status Dropdown Badge -->
+<div class="relative">
+<button aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-in-progress/15 border border-status-in-progress/30 text-status-in-progress font-label-md text-label-md hover:bg-status-in-progress/20 transition-all duration-200" id="status-btn" type="button">
+<span class="material-symbols-outlined text-[15px]" id="status-icon">schedule</span>
+<span id="status-text">In Progress</span>
+<span class="material-symbols-outlined text-[15px]">expand_more</span>
+</button>
+<div class="hidden absolute left-0 mt-2 w-44 rounded-xl bg-surface-container-high/95 backdrop-blur-xl border border-outline-variant/40 shadow-xl py-1.5 z-50" id="status-menu">
+<button class="status-option w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-surface-bright/60 text-status-draft font-label-md text-label-md transition-colors" data-color="text-status-draft" data-icon="edit_note" data-status="Draft" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Draft</span>
+</button>
+<button class="status-option w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-surface-bright/60 text-status-in-progress font-label-md text-label-md transition-colors" data-color="text-status-in-progress" data-icon="schedule" data-status="In Progress" type="button">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>In Progress</span>
+</button>
+<button class="status-option w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-surface-bright/60 text-status-completed font-label-md text-label-md transition-colors" data-color="text-status-completed" data-icon="check_circle" data-status="Completed" type="button">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Completed</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right: Save Indicator + History + Primary Save Draft -->
+<div class="flex items-center gap-2 sm:gap-3 ml-auto">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-on-surface-variant font-label-md text-label-md" id="save-indicator">
+<span class="material-symbols-outlined text-[16px] text-status-completed">check_circle</span>
+<span id="save-time">Saved at 21:14</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high/50 hover:bg-surface-container-high text-on-surface border border-outline-variant/30 transition-all duration-200 font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="hidden sm:inline">History</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-fixed font-label-lg text-label-lg shadow-sm transition-all duration-200" id="save-draft-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save draft</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Two-Column Studio Workspace -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+<div class="flex flex-col lg:flex-row gap-6 items-start">
+<!-- Left Main Writing Area (70% width on desktop) -->
+<section aria-label="Lyric Sections" class="w-full lg:w-[70%] flex flex-col gap-4">
+<!-- Section Card: Verse 1 -->
+<article class="section-card rounded-xl bg-surface-container/75 backdrop-blur-md border border-outline-variant/30 hover:border-outline-variant/60 transition-all duration-200 shadow-sm overflow-hidden">
+<!-- Card Header -->
+<div class="px-5 py-3.5 flex items-center justify-between gap-2 border-b border-outline-variant/20 bg-surface-container-low/40">
+<div class="flex items-center gap-2.5">
+<button aria-label="Drag to reorder Verse 1" class="cursor-grab active:cursor-grabbing text-on-surface-variant/70 hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<span class="font-title-lg text-title-lg text-on-surface">Verse 1</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Move section up" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Move up" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+<button aria-label="Move section down" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Move down" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</button>
+<button aria-label="Duplicate section" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Duplicate" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button aria-label="Delete section" class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Delete" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<button aria-label="Collapse section" class="collapse-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Collapse" type="button">
+<span class="material-symbols-outlined text-[18px]">expand_less</span>
+</button>
+</div>
+</div>
+<!-- Card Body -->
+<div class="section-body p-5 flex flex-col gap-4">
+<textarea aria-label="Verse 1 lyrics" class="lyric-input w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface font-body-lg text-body-lg placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container resize-y transition-all" rows="4">Windows down on the midnight road
+City lights are a river of gold
+Radio hums an old refrain
+Washing away the heavy rain</textarea>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2 flex-1">
+<span class="material-symbols-outlined text-[16px] text-primary">sticky_note_2</span>
+<input aria-label="Private notes for Verse 1" class="w-full bg-surface-container-low/60 border border-outline-variant/25 rounded-lg px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant focus:text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Add private production or vocal note..." type="text" value="Double-track vocal here"/>
+</div>
+<span class="section-stats font-label-md text-label-md text-on-surface-variant/80 shrink-0">4 lines · 31 words</span>
+</div>
+</div>
+</article>
+<!-- Section Card: Pre-Chorus (Compact / Collapsed) -->
+<article class="section-card rounded-xl bg-surface-container/60 backdrop-blur-md border border-outline-variant/30 hover:border-outline-variant/60 transition-all duration-200 shadow-sm overflow-hidden">
+<div class="px-5 py-3.5 flex items-center justify-between gap-2 bg-surface-container-low/40">
+<div class="flex items-center gap-2.5">
+<button aria-label="Drag to reorder Pre-Chorus" class="cursor-grab active:cursor-grabbing text-on-surface-variant/70 hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<span class="font-title-lg text-title-lg text-on-surface">Pre-Chorus</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 px-2 py-0.5 rounded-full bg-surface-container-high/60">2 lines · 14 words</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Move section up" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Move up" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+<button aria-label="Move section down" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Move down" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</button>
+<button aria-label="Duplicate section" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Duplicate" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button aria-label="Delete section" class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Delete" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<button aria-label="Expand section" class="collapse-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Expand" type="button">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+<div class="section-body hidden p-5 flex flex-col gap-4 border-t border-outline-variant/20">
+<textarea aria-label="Pre-Chorus lyrics" class="lyric-input w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface font-body-lg text-body-lg placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container resize-y transition-all" rows="2">Heartbeat syncing with the yellow lines
+Leaving every shadow far behind</textarea>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2 flex-1">
+<span class="material-symbols-outlined text-[16px] text-primary">sticky_note_2</span>
+<input aria-label="Private notes for Pre-Chorus" class="w-full bg-surface-container-low/60 border border-outline-variant/25 rounded-lg px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant focus:text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Add private production or vocal note..." type="text" value="Build snare roll on bar 4"/>
+</div>
+<span class="section-stats font-label-md text-label-md text-on-surface-variant/80 shrink-0">2 lines · 14 words</span>
+</div>
+</div>
+</article>
+<!-- Section Card: Chorus -->
+<article class="section-card rounded-xl bg-surface-container/75 backdrop-blur-md border border-outline-variant/30 hover:border-outline-variant/60 transition-all duration-200 shadow-sm overflow-hidden">
+<div class="px-5 py-3.5 flex items-center justify-between gap-2 border-b border-outline-variant/20 bg-surface-container-low/40">
+<div class="flex items-center gap-2.5">
+<button aria-label="Drag to reorder Chorus" class="cursor-grab active:cursor-grabbing text-on-surface-variant/70 hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</button>
+<span class="font-title-lg text-title-lg text-on-surface">Chorus</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Move section up" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Move up" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+<button aria-label="Move section down" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Move down" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</button>
+<button aria-label="Duplicate section" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Duplicate" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button aria-label="Delete section" class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Delete" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<button aria-label="Collapse section" class="collapse-btn p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" title="Collapse" type="button">
+<span class="material-symbols-outlined text-[18px]">expand_less</span>
+</button>
+</div>
+</div>
+<div class="section-body p-5 flex flex-col gap-4">
+<textarea aria-label="Chorus lyrics" class="lyric-input w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface font-body-lg text-body-lg placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container resize-y transition-all" rows="4">Neon highway, take me far
+Chasing every fading star
+No rearview mirror, no turning back
+Running wild on a glowing track</textarea>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2 flex-1">
+<span class="material-symbols-outlined text-[16px] text-primary">sticky_note_2</span>
+<input aria-label="Private notes for Chorus" class="w-full bg-surface-container-low/60 border border-outline-variant/25 rounded-lg px-3 py-1.5 font-body-sm text-body-sm text-on-surface-variant focus:text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Add private production or vocal note..." type="text" value="Wide stereo synth pad + harmony"/>
+</div>
+<span class="section-stats font-label-md text-label-md text-on-surface-variant/80 shrink-0">4 lines · 29 words</span>
+</div>
+</div>
+</article>
+<!-- + Add Section Dropdown Button -->
+<div class="relative pt-2">
+<button aria-expanded="false" aria-haspopup="true" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-surface-container-high/60 hover:bg-surface-container-high text-primary border border-outline-variant/40 hover:border-primary-container/50 font-label-lg text-label-lg transition-all duration-200 shadow-sm" id="add-section-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add section</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<div class="hidden absolute left-0 mt-2 w-52 rounded-xl bg-surface-container-high/95 backdrop-blur-xl border border-outline-variant/40 shadow-xl py-1.5 z-30" id="add-section-menu">
+<button class="add-section-option w-full px-4 py-2 text-left font-body-sm text-body-sm text-on-surface hover:bg-surface-bright/60 transition-colors" data-section="Verse" type="button">Verse</button>
+<button class="add-section-option w-full px-4 py-2 text-left font-body-sm text-body-sm text-on-surface hover:bg-surface-bright/60 transition-colors" data-section="Pre-Chorus" type="button">Pre-Chorus</button>
+<button class="add-section-option w-full px-4 py-2 text-left font-body-sm text-body-sm text-on-surface hover:bg-surface-bright/60 transition-colors" data-section="Chorus" type="button">Chorus</button>
+<button class="add-section-option w-full px-4 py-2 text-left font-body-sm text-body-sm text-on-surface hover:bg-surface-bright/60 transition-colors" data-section="Bridge" type="button">Bridge</button>
+<button class="add-section-option w-full px-4 py-2 text-left font-body-sm text-body-sm text-on-surface hover:bg-surface-bright/60 transition-colors" data-section="Outro" type="button">Outro</button>
+</div>
+</div>
+</section>
+<!-- Right-Side Frosted-Glass Metadata Panel (30% width on desktop) -->
+<aside aria-label="Song Metadata" class="w-full lg:w-[30%] lg:sticky lg:top-20 rounded-xl bg-surface-container/75 backdrop-blur-md border border-outline-variant/30 p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Song Details</h2>
+<span class="material-symbols-outlined text-[20px] text-primary">tune</span>
+</div>
+<!-- Title -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="meta-title">Title</label>
+<input class="w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-3.5 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="meta-title" type="text" value="Neon Highway"/>
+</div>
+<!-- Genre -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="meta-genre">Genre</label>
+<select class="w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-3.5 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="meta-genre">
+<option selected="" value="Pop">Pop</option>
+<option value="Synthwave">Synthwave</option>
+<option value="Indie Rock">Indie Rock</option>
+<option value="R&amp;B">R&amp;B</option>
+<option value="Acoustic">Acoustic</option>
+</select>
+</div>
+<!-- Key (Root + Mode) -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Key</span>
+<div class="grid grid-cols-2 gap-3">
+<select aria-label="Key Root" class="w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all">
+<option selected="" value="A">A</option>
+<option value="C">C</option>
+<option value="D">D</option>
+<option value="E">E</option>
+<option value="G">G</option>
+</select>
+<select aria-label="Key Mode" class="w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all">
+<option selected="" value="major">major</option>
+<option value="minor">minor</option>
+</select>
+</div>
+</div>
+<!-- BPM & Time Signature -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="meta-bpm">BPM</label>
+<input class="w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-3.5 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="meta-bpm" max="240" min="40" type="number" value="118"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="meta-time">Time Signature</label>
+<select class="w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="meta-time">
+<option selected="" value="4/4">4/4</option>
+<option value="3/4">3/4</option>
+<option value="6/8">6/8</option>
+</select>
+</div>
+</div>
+<!-- Language -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="meta-lang">Language</label>
+<select class="w-full bg-surface-container-lowest/60 border border-outline-variant/30 rounded-lg px-3.5 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="meta-lang">
+<option selected="" value="English">English</option>
+<option value="Bahasa Melayu">Bahasa Melayu</option>
+<option value="Bilingual">Bilingual</option>
+</select>
+</div>
+<!-- Tags -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Tags</span>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/40 font-label-md text-label-md text-on-surface">
+<span>night</span>
+<button aria-label="Remove night tag" class="text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/40 font-label-md text-label-md text-on-surface">
+<span>road</span>
+<button aria-label="Remove road tag" class="text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</span>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-dashed border-outline-variant/50 hover:border-primary-container text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Add tag</span>
+</button>
+</div>
+</div>
+<!-- Live Stats -->
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Live Stats</span>
+<span class="font-label-lg text-label-lg text-primary" id="live-stats">Words: 96 · Sections: 4</span>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    // Status Dropdown
+    const statusBtn = document.getElementById('status-btn');
+    const statusMenu = document.getElementById('status-menu');
+    const statusIcon = document.getElementById('status-icon');
+    const statusText = document.getElementById('status-text');
+
+    statusBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = statusMenu.classList.contains('hidden');
+      statusMenu.classList.toggle('hidden', !isHidden);
+      statusBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    document.querySelectorAll('.status-option').forEach((option) => {
+      option.addEventListener('click', () => {
+        statusText.textContent = option.dataset.status;
+        statusIcon.textContent = option.dataset.icon;
+        statusMenu.classList.add('hidden');
+        statusBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Add Section Dropdown
+    const addSectionBtn = document.getElementById('add-section-btn');
+    const addSectionMenu = document.getElementById('add-section-menu');
+
+    addSectionBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = addSectionMenu.classList.contains('hidden');
+      addSectionMenu.classList.toggle('hidden', !isHidden);
+      addSectionBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    document.querySelectorAll('.add-section-option').forEach((option) => {
+      option.addEventListener('click', () => {
+        addSectionMenu.classList.add('hidden');
+        addSectionBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      statusMenu.classList.add('hidden');
+      addSectionMenu.classList.add('hidden');
+    });
+
+    // Collapse / Expand Section Cards
+    document.querySelectorAll('.collapse-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.section-card');
+        const body = card.querySelector('.section-body');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isCollapsed = body.classList.toggle('hidden');
+        icon.textContent = isCollapsed ? 'expand_more' : 'expand_less';
+      });
+    });
+
+    // Title sync
+    const metaTitle = document.getElementById('meta-title');
+    const headerTitle = document.getElementById('header-song-title');
+    metaTitle.addEventListener('input', (e) => {
+      headerTitle.textContent = e.target.value || 'Untitled Song';
+    });
+
+    // Save Draft micro-interaction
+    const saveDraftBtn = document.getElementById('save-draft-btn');
+    const saveTime = document.getElementById('save-time');
+    saveDraftBtn.addEventListener('click', () => {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      saveTime.textContent = `Saved at ${hh}:${mm}`;
+    });
+  </script>
+</body></html>

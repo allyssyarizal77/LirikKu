@@ -1,0 +1,400 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'allyssya.harith@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'role', 'status',
+          'pdpaAccepted', 'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'role', 'status',
+          'pdpaAccepted', 'location', 'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1000))
+        && (!('location' in data) || (data.location is string && data.location.size() <= 100))
+        && data.role in ['Admin', 'Songwriter', 'Collaborator', 'Viewer']
+        && data.status in ['Active', 'Disabled']
+        && data.pdpaAccepted is bool
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTagList(tags) {
+      return tags is list
+        && tags.size() <= 10
+        && (tags.size() == 0 || (tags[0] is string && tags[0].size() >= 1 && tags[0].size() <= 40));
+    }
+
+    function isValidUidList(uids) {
+      return uids is list
+        && uids.size() <= 20
+        && (uids.size() == 0 || isValidId(uids[0]));
+    }
+
+    function isValidSectionList(sections) {
+      return sections is list
+        && sections.size() <= 30
+        && (sections.size() == 0 || (
+          sections[0] is map
+          && sections[0].keys().hasAll(['id', 'type', 'label', 'lyrics', 'notes', 'collapsed'])
+          && sections[0].keys().hasOnly(['id', 'type', 'label', 'lyrics', 'notes', 'collapsed'])
+          && sections[0].id is string && sections[0].id.size() >= 1 && sections[0].id.size() <= 64
+          && sections[0].type is string && sections[0].type.size() >= 1 && sections[0].type.size() <= 40
+          && sections[0].label is string && sections[0].label.size() >= 1 && sections[0].label.size() <= 60
+          && sections[0].lyrics is string && sections[0].lyrics.size() <= 20000
+          && sections[0].notes is string && sections[0].notes.size() <= 500
+          && sections[0].collapsed is bool
+        ));
+    }
+
+    function isValidSong(data) {
+      return data.keys().hasAll([
+          'title', 'genre', 'status', 'language', 'timeSignature',
+          'tags', 'sections', 'ownerId', 'ownerName',
+          'sharedWithUids', 'editorUids', 'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'genre', 'keyRoot', 'keyMode', 'bpm', 'timeSignature',
+          'language', 'status', 'description', 'tags', 'sections',
+          'ownerId', 'ownerName', 'sharedWithUids', 'editorUids',
+          'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.genre is string && data.genre.size() >= 1 && data.genre.size() <= 60
+        && (!('keyRoot' in data) || (data.keyRoot is string && data.keyRoot.size() <= 10))
+        && (!('keyMode' in data) || data.keyMode in ['', 'major', 'minor'])
+        && (!('bpm' in data) || (data.bpm == null || (data.bpm is number && data.bpm >= 20 && data.bpm <= 300)))
+        && data.timeSignature is string && data.timeSignature.size() >= 1 && data.timeSignature.size() <= 10
+        && data.language in ['English', 'Bahasa Malaysia', 'Bahasa Melayu', 'Mixed', 'Bilingual']
+        && data.status in ['Draft', 'In Progress', 'Completed']
+        && (!('description' in data) || (data.description is string && data.description.size() <= 500))
+        && isValidTagList(data.tags)
+        && isValidSectionList(data.sections)
+        && isValidId(data.ownerId)
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 100
+        && isValidUidList(data.sharedWithUids)
+        && isValidUidList(data.editorUids)
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRevision(data, songId) {
+      return data.keys().hasAll(['songId', 'summary', 'authorId', 'authorName', 'isDemo', 'createdAt'])
+        && data.keys().hasOnly(['songId', 'summary', 'authorId', 'authorName', 'isDemo', 'createdAt'])
+        && isValidId(data.songId)
+        && data.songId == songId
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 240
+        && isValidId(data.authorId)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100
+        && data.isDemo is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidShare(data) {
+      return data.keys().hasAll([
+          'songId', 'songTitle', 'ownerId', 'ownerName',
+          'targetUid', 'targetEmail', 'targetName', 'access',
+          'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'songId', 'songTitle', 'ownerId', 'ownerName',
+          'targetUid', 'targetEmail', 'targetName', 'access',
+          'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.songId)
+        && data.songTitle is string && data.songTitle.size() >= 1 && data.songTitle.size() <= 120
+        && isValidId(data.ownerId)
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 100
+        && isValidId(data.targetUid)
+        && data.targetEmail is string && data.targetEmail.size() >= 3 && data.targetEmail.size() <= 200
+        && data.targetName is string && data.targetName.size() >= 1 && data.targetName.size() <= 100
+        && data.access in ['Editor', 'Viewer']
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, userId) {
+      return data.keys().hasAll(['uid', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'grantedBy', 'createdAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.grantedBy is string && data.grantedBy.size() >= 1 && data.grantedBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPersonaMapping(data, personaId) {
+      return data.keys().hasAll(['personaId', 'personaName', 'role', 'mappedTarget', 'mappedBy', 'updatedAt'])
+        && data.keys().hasOnly(['personaId', 'personaName', 'role', 'mappedTarget', 'mappedBy', 'updatedAt'])
+        && isValidId(data.personaId)
+        && data.personaId == personaId
+        && data.personaName is string && data.personaName.size() >= 1 && data.personaName.size() <= 100
+        && data.role in ['Admin', 'Songwriter', 'Collaborator', 'Viewer']
+        && data.mappedTarget is string && data.mappedTarget.size() >= 1 && data.mappedTarget.size() <= 200
+        && data.mappedBy is string && data.mappedBy.size() >= 1 && data.mappedBy.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /users/{userId} (PII Isolated) ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            request.auth.uid == userId
+            && incoming().role == 'Songwriter'
+            && incoming().status == 'Active'
+            && incoming().isDemo == false
+          )
+        );
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            request.auth.uid == userId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'location', 'pdpaAccepted', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // --- Collection: /admins/{userId} ---
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(userId)
+        && isValidAdminRecord(incoming(), userId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // --- Collection: /songs/{songId} ---
+    match /songs/{songId} {
+      allow get: if isSignedIn()
+        && isValidId(songId)
+        && (
+          isAdmin()
+          || existing().ownerId == request.auth.uid
+          || request.auth.uid in existing().sharedWithUids
+        );
+
+      allow list: if isSignedIn()
+        && (
+          isAdmin()
+          || existing().ownerId == request.auth.uid
+          || request.auth.uid in existing().sharedWithUids
+        );
+
+      allow create: if isVerified()
+        && isValidId(songId)
+        && isValidSong(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            incoming().ownerId == request.auth.uid
+            && incoming().isDemo == false
+          )
+        );
+
+      allow update: if isVerified()
+        && isValidId(songId)
+        && isValidSong(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 0: Admin override
+          isAdmin()
+          // Tier 1: Song owner can update metadata, lyrics, status, and share ACLs
+          || (
+            existing().ownerId == request.auth.uid
+            && incoming().isDemo == existing().isDemo
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'genre', 'keyRoot', 'keyMode', 'bpm', 'timeSignature',
+              'language', 'status', 'description', 'tags', 'sections',
+              'sharedWithUids', 'editorUids', 'updatedAt'
+            ])
+          )
+          // Tier 2: Collaborator (Editor) can edit content & status only, never ACLs or ownership
+          || (
+            request.auth.uid in existing().editorUids
+            && existing().status != 'Completed'
+            && incoming().isDemo == existing().isDemo
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'genre', 'keyRoot', 'keyMode', 'bpm', 'timeSignature',
+              'language', 'status', 'description', 'tags', 'sections', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerified()
+        && isValidId(songId)
+        && (isAdmin() || existing().ownerId == request.auth.uid);
+
+      // --- Subcollection: /songs/{songId}/revisions/{revisionId} (Master Gate) ---
+      match /revisions/{revisionId} {
+        allow get: if isSignedIn()
+          && isValidId(songId)
+          && isValidId(revisionId)
+          && exists(/databases/$(database)/documents/songs/$(songId))
+          && (
+            isAdmin()
+            || get(/databases/$(database)/documents/songs/$(songId)).data.ownerId == request.auth.uid
+            || request.auth.uid in get(/databases/$(database)/documents/songs/$(songId)).data.sharedWithUids
+          );
+
+        allow list: if isSignedIn()
+          && isValidId(songId)
+          && exists(/databases/$(database)/documents/songs/$(songId))
+          && (
+            isAdmin()
+            || get(/databases/$(database)/documents/songs/$(songId)).data.ownerId == request.auth.uid
+            || request.auth.uid in get(/databases/$(database)/documents/songs/$(songId)).data.sharedWithUids
+          );
+
+        allow create: if isVerified()
+          && isValidId(songId)
+          && isValidId(revisionId)
+          && isValidRevision(incoming(), songId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/songs/$(songId))
+          && (
+            isAdmin()
+            || (
+              incoming().authorId == request.auth.uid
+              && (
+                get(/databases/$(database)/documents/songs/$(songId)).data.ownerId == request.auth.uid
+                || request.auth.uid in get(/databases/$(database)/documents/songs/$(songId)).data.editorUids
+              )
+            )
+          );
+
+        allow update: if false;
+        allow delete: if isAdmin() && isValidId(songId) && isValidId(revisionId);
+      }
+    }
+
+    // --- Collection: /shares/{shareId} ---
+    match /shares/{shareId} {
+      allow get: if isSignedIn()
+        && isValidId(shareId)
+        && (
+          isAdmin()
+          || existing().ownerId == request.auth.uid
+          || existing().targetUid == request.auth.uid
+        );
+
+      allow list: if isSignedIn()
+        && (
+          isAdmin()
+          || existing().ownerId == request.auth.uid
+          || existing().targetUid == request.auth.uid
+        );
+
+      allow create: if isVerified()
+        && isValidId(shareId)
+        && isValidShare(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/songs/$(incoming().songId))
+        && (
+          isAdmin()
+          || (
+            incoming().ownerId == request.auth.uid
+            && incoming().isDemo == false
+            && get(/databases/$(database)/documents/songs/$(incoming().songId)).data.ownerId == request.auth.uid
+          )
+        );
+
+      allow update: if isVerified()
+        && isValidId(shareId)
+        && isValidShare(incoming())
+        && incoming().songId == existing().songId
+        && incoming().ownerId == existing().ownerId
+        && incoming().targetUid == existing().targetUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['access', 'songTitle', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified()
+        && isValidId(shareId)
+        && (isAdmin() || existing().ownerId == request.auth.uid || existing().targetUid == request.auth.uid);
+    }
+
+    // --- Collection: /personaMappings/{personaId} ---
+    match /personaMappings/{personaId} {
+      allow get: if isAdmin() && isValidId(personaId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && isValidId(personaId)
+        && isValidPersonaMapping(incoming(), personaId)
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(personaId);
+    }
+  }
+}

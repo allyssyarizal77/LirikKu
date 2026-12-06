@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LirikKu — Admin Demo Data</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#2d3449",
+            "secondary": "#c0c1ff",
+            "on-primary-fixed": "#2a1700",
+            "error": "#ffb4ab",
+            "status-completed": "#10B981",
+            "tertiary": "#8fd5ff",
+            "surface": "#0b1326",
+            "background": "#0b1326",
+            "error-container": "#93000a",
+            "surface-container": "#171f33",
+            "secondary-fixed": "#e1e0ff",
+            "on-secondary": "#1000a9",
+            "on-primary-fixed-variant": "#653e00",
+            "on-background": "#dae2fd",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "primary": "#ffc174",
+            "outline": "#a08e7a",
+            "surface-container-low": "#131b2e",
+            "on-tertiary": "#00344a",
+            "on-surface": "#dae2fd",
+            "primary-container": "#f59e0b",
+            "on-tertiary-container": "#004966",
+            "on-error": "#690005",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-container": "#b0b2ff",
+            "tertiary-container": "#1abdff",
+            "on-tertiary-fixed": "#001e2d",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "outline-variant": "#534434",
+            "status-draft": "#94A3B8",
+            "on-primary": "#472a00",
+            "on-primary-container": "#613b00",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed": "#07006c",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-container-lowest": "#060e20",
+            "inverse-primary": "#855300",
+            "surface-container-high": "#222a3d",
+            "surface-dim": "#0b1326",
+            "secondary-fixed-dim": "#c0c1ff",
+            "secondary-container": "#3131c0",
+            "on-surface-variant": "#d8c3ad",
+            "status-in-progress": "#F59E0B",
+            "primary-fixed": "#ffddb8",
+            "primary-fixed-dim": "#ffb95f",
+            "inverse-on-surface": "#283044",
+            "surface-bright": "#31394d",
+            "surface-tint": "#ffb95f",
+            "surface-variant": "#2d3449",
+            "tertiary-fixed-dim": "#7fd0ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "display-lg-mobile": ["Epilogue"],
+            "headline-sm": ["Epilogue"],
+            "headline-lg-mobile": ["Epilogue"],
+            "body-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "title-lg": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "headline-lg": ["Epilogue"],
+            "display-lg": ["Epilogue"],
+            "headline-md": ["Epilogue"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-panel {
+      background: rgba(23, 31, 51, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-panel-hover:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-fixed relative overflow-x-hidden">
+<!-- Ambient Studio Background Glows -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl"></div>
+<div class="absolute top-1/3 -right-32 w-80 h-80 rounded-full bg-secondary-container/15 blur-3xl"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-tertiary-container/10 blur-3xl"></div>
+</div>
+<!-- App Shell -->
+<div class="relative z-10 flex min-h-screen">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md border-r border-outline-variant/30 dark:border-outline-variant/30 shadow-sm dark:shadow-sm shrink-0">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">lyrics</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-on-surface dark:text-on-surface font-bold tracking-tight leading-none">LirikKu</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-1">Songwriting Studio</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm hover:brightness-110 transition-all duration-200" type="button">
+<span>+ New Song</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+<span>Songs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Shared with me</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span>Admin Users</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container-high/80 text-primary dark:text-primary font-bold transition-all duration-200 text-label-lg font-label-lg border border-primary/20" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">database</span>
+<span>Admin Demo Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 text-label-lg font-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Logged-in Admin Profile Footer -->
+<div class="pt-4 border-t border-outline-variant/20">
+<div class="flex items-center gap-3 px-2 py-2 rounded-lg bg-surface-container-low/60">
+<img class="w-9 h-9 rounded-full object-cover border border-primary/30 shrink-0" data-alt="A warm studio portrait of Aisyah Rahman, a Malaysian female songwriter and studio administrator in her late twenties, wearing sleek headphones around her neck in a softly lit modern recording studio with deep slate-indigo walls and warm amber accent lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD5bxyCtByLxiNNe9exnJr2rdJUlUn7g4nMqHuOkrTwqJSfgCbdyIVHrIoxwpf3o5Au3CFcBTbciE4eDkN8MYtGzdDAQydysNVAyuUowmhbZ27YK0L-ijfmEjQxlp3zB-CTfkq2PHIhSMrFb6xSm3wOj0ye_h62corL2A9c5nVQIFrhUap96KRKj4LTLC40_BmvGLHITJ5yoBAEuxUptt8Z1fV2ueT4480340LotGA"/>
+<div class="min-w-0 flex-1">
+<p class="text-label-md font-label-md text-on-surface truncate">Aisyah Rahman</p>
+<p class="text-label-sm font-label-sm text-primary truncate">Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md shadow-sm dark:shadow-sm">
+<!-- Left: Mobile Brand + Search Bar -->
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<span class="md:hidden text-headline-md font-headline-md text-on-surface dark:text-on-surface font-bold tracking-tight">LirikKu</span>
+<div class="relative flex-1 hidden sm:block">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" placeholder="Search demo songs, personas, or UIDs..." type="text"/>
+</div>
+</div>
+<!-- Right: Admin Status & Avatar -->
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 border border-primary/30 text-primary text-label-sm font-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+            Admin Mode
+          </span>
+<div class="flex items-center gap-2.5 pl-2">
+<div class="text-right hidden sm:block">
+<div class="text-label-md font-label-md text-on-surface leading-tight">Aisyah Rahman</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">aisyah@lirikku.my</div>
+</div>
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant/40" data-alt="A warm studio portrait of Aisyah Rahman, a Malaysian female songwriter and studio administrator in her late twenties, wearing sleek headphones around her neck in a softly lit modern recording studio with deep slate-indigo walls and warm amber accent lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAae1mj_lS68lydYQ8jPRZ6a-hTccmv6YfBXF56zAk-kd_CgVkpdOdmkMG5STP3S_2xp80jZ-fP-f3r_kmVSZrss614rOFoWNRrh84ZGVQQYU2rJzBoljTBKTLH49mlEaMiDry4cnWJaOYC7kf4hG2t5dSyK5dstiX6_B7PuEie1gffQW9_KOXqcB292BeBo9Va9wDFXT5ISXW2x7O3v7N3aH_X17B1PhXtrTO2Kg9"/>
+</div>
+</div>
+</header>
+<!-- Workspace Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+<!-- 1) Page Header -->
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div class="space-y-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 text-primary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>Studio Administration</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface tracking-tight">Admin Demo Data</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              Seed, inspect, and reset demo personas and songwriting datasets for end-to-end role testing.
+            </p>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low/80 px-3 py-2 rounded-lg border border-outline-variant/20 self-start sm:self-auto">
+<span class="material-symbols-outlined text-[16px] text-status-completed">shield</span>
+<span>Environment: <strong class="text-on-surface">Staging / Sandbox</strong></span>
+</div>
+</section>
+<!-- 2) Demo Dataset Overview Cards (Bento Grid) -->
+<section aria-label="Demo Dataset Overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: 5 Demo Personas -->
+<div class="glass-panel glass-panel-hover rounded-xl p-5 transition-all duration-200 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">Demo Personas</span>
+<div class="w-9 h-9 rounded-lg bg-secondary-container/30 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface" id="stat-personas">5</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Admin, Songwriters, Collaborator, Viewer</p>
+</div>
+</div>
+<!-- Card 2: 10 Demo Songs -->
+<div class="glass-panel glass-panel-hover rounded-xl p-5 transition-all duration-200 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">Demo Songs</span>
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">library_music</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface" id="stat-songs">10</div>
+<div class="flex flex-wrap items-center gap-2 mt-2">
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-status-completed bg-status-completed/10 px-2 py-0.5 rounded-md">3 Completed</span>
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-status-in-progress bg-status-in-progress/10 px-2 py-0.5 rounded-md">4 In Progress</span>
+<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-status-draft bg-status-draft/10 px-2 py-0.5 rounded-md">3 Draft</span>
+</div>
+</div>
+</div>
+<!-- Card 3: 6 Shares -->
+<div class="glass-panel glass-panel-hover rounded-xl p-5 transition-all duration-200 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">Active Shares</span>
+<div class="w-9 h-9 rounded-lg bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface" id="stat-shares">6</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Cross-persona view &amp; edit permissions</p>
+</div>
+</div>
+<!-- Card 4: Isolation Status -->
+<div class="glass-panel glass-panel-hover rounded-xl p-5 transition-all duration-200 flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">Isolation Status</span>
+<div class="w-9 h-9 rounded-lg bg-status-completed/15 text-status-completed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+</div>
+<div>
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container-highest/80 border border-status-completed/30 text-status-completed font-label-lg text-label-lg">
+<span>isDemo: true</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">Production user records remain untouched</p>
+</div>
+</div>
+</section>
+<!-- 3) Demo Data Seeder Control Card -->
+<section class="glass-panel rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="space-y-2 max-w-2xl">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">bolt</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Demo Data Seeder</h2>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+              Populate the studio database with realistic Malaysian songwriting sessions, multi-role shares, and persona profiles.
+            </p>
+<div class="flex items-start gap-2 pt-1 text-label-sm font-label-sm text-on-surface-variant/90">
+<span class="material-symbols-outlined text-[16px] text-tertiary shrink-0 mt-0.5">info</span>
+<span>Safe Reset Guarantee: Resetting demo data only deletes records tagged with <code class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary font-mono">isDemo: true</code>.</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container-high/60 hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface font-label-lg text-label-lg flex items-center gap-2 transition-all duration-200" id="btn-reset-demo" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset demo data</span>
+</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container hover:brightness-110 text-on-primary-fixed font-label-lg text-label-lg flex items-center gap-2 shadow-sm transition-all duration-200" id="btn-load-demo" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Load demo data</span>
+</button>
+</div>
+</section>
+<!-- Two-Column Lower Section: Persona Mapping (Left/Main) + Seeded Songs Preview (Right) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- 4) Map Persona to Real Account -->
+<section class="xl:col-span-7 glass-panel rounded-xl p-6 space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-outline-variant/20">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Map Persona to Real Account</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Bind demo personas to your test email or Firebase UID to validate every role.</p>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-md border border-outline-variant/20 self-start sm:self-auto">5 Personas</span>
+</div>
+<div class="space-y-3">
+<!-- Persona 1: Aisyah Rahman - Admin -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-outline-variant/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 text-primary flex items-center justify-center font-label-lg text-label-lg shrink-0">AR</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Aisyah Rahman</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-container/20 text-primary border border-primary/30">Admin</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Full studio &amp; demo data access</p>
+</div>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<input class="flex-1 sm:w-48 px-3 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Email or UID..." type="text" value="aisyah@lirikku.my"/>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface font-label-md text-label-md whitespace-nowrap transition-all" onclick="mapPersona(this, 'Aisyah Rahman')" type="button">
+                    Map Account
+                  </button>
+</div>
+</div>
+<!-- Persona 2: Daniel Lim - Songwriter -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-outline-variant/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 text-secondary flex items-center justify-center font-label-lg text-label-lg shrink-0">DL</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Daniel Lim</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-container/30 text-secondary border border-secondary/30">Songwriter</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Creates &amp; owns personal songbooks</p>
+</div>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<input class="flex-1 sm:w-48 px-3 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Email or UID..." type="text"/>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface font-label-md text-label-md whitespace-nowrap transition-all" onclick="mapPersona(this, 'Daniel Lim')" type="button">
+                    Map Account
+                  </button>
+</div>
+</div>
+<!-- Persona 3: Priya Nair - Songwriter -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-outline-variant/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 text-secondary flex items-center justify-center font-label-lg text-label-lg shrink-0">PN</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Priya Nair</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-container/30 text-secondary border border-secondary/30">Songwriter</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Creates &amp; shares lyric drafts</p>
+</div>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<input class="flex-1 sm:w-48 px-3 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Email or UID..." type="text"/>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface font-label-md text-label-md whitespace-nowrap transition-all" onclick="mapPersona(this, 'Priya Nair')" type="button">
+                    Map Account
+                  </button>
+</div>
+</div>
+<!-- Persona 4: Farid Ismail - Collaborator -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-outline-variant/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center font-label-lg text-label-lg shrink-0">FI</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Farid Ismail</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-container/20 text-tertiary border border-tertiary/30">Collaborator</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Edits shared lyric sections</p>
+</div>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<input class="flex-1 sm:w-48 px-3 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Email or UID..." type="text"/>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface font-label-md text-label-md whitespace-nowrap transition-all" onclick="mapPersona(this, 'Farid Ismail')" type="button">
+                    Map Account
+                  </button>
+</div>
+</div>
+<!-- Persona 5: Mei Ling Tan - Viewer -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-outline-variant/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-label-lg text-label-lg shrink-0">ML</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Mei Ling Tan</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant/30">Viewer</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant truncate">Read-only access to shared songs</p>
+</div>
+</div>
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<input class="flex-1 sm:w-48 px-3 py-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/30 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Email or UID..." type="text"/>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-on-surface font-label-md text-label-md whitespace-nowrap transition-all" onclick="mapPersona(this, 'Mei Ling Tan')" type="button">
+                    Map Account
+                  </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 5) Compact Seeded Songs Preview List -->
+<section class="xl:col-span-5 glass-panel rounded-xl p-6 space-y-5">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Seeded Songs Preview</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Sample tracks tagged with <code class="text-primary">isDemo: true</code></p>
+</div>
+<a class="text-label-md font-label-md text-primary hover:underline" href="#">View all 10</a>
+</div>
+<div class="space-y-3">
+<!-- Song 1: Hujan di Kota -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-outline-variant/40 transition-all space-y-2.5">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface leading-snug">Hujan di Kota</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">By Daniel Lim • Indie Ballad</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-completed/15 text-status-completed text-label-sm font-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                    Completed
+                  </span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary text-label-sm font-label-sm font-mono">isDemo: true</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">4 sections • 92 BPM</span>
+</div>
+</div>
+<!-- Song 2: Neon Highway -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-outline-variant/40 transition-all space-y-2.5">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface leading-snug">Neon Highway</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">By Priya Nair • Synthwave Pop</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-in-progress/15 text-status-in-progress text-label-sm font-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                    In Progress
+                  </span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary text-label-sm font-label-sm font-mono">isDemo: true</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">3 sections • 118 BPM</span>
+</div>
+</div>
+<!-- Song 3: Kopi O Kosong -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/20 hover:border-outline-variant/40 transition-all space-y-2.5">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface leading-snug">Kopi O Kosong</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">By Aisyah Rahman • Acoustic Folk</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-draft/15 text-status-draft text-label-sm font-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+                    Draft
+                  </span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary text-label-sm font-label-sm font-mono">isDemo: true</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">2 sections • 84 BPM</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<!-- Mobile BottomNavBar (md:hidden) -->
+<nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container/90 backdrop-blur-md shadow-lg px-2 py-2 flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 px-2 py-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+<span class="text-label-sm font-label-sm">Songs</span>
+</a>
+<a class="flex flex-col items-center gap-1 px-2 py-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-label-sm font-label-sm">Shared</span>
+</a>
+<a class="flex flex-col items-center gap-1 px-2 py-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span class="text-label-sm font-label-sm">Users</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center gap-1 px-2 py-1 text-primary font-bold" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">database</span>
+<span class="text-label-sm font-label-sm">Demo</span>
+</a>
+<a class="flex flex-col items-center gap-1 px-2 py-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 md:bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-highest border border-primary/30 text-on-surface shadow-xl transition-all duration-300" id="toast">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<span class="text-body-sm font-body-sm" id="toast-message">Action completed.</span>
+</div>
+<script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    document.getElementById('btn-load-demo').addEventListener('click', () => {
+      document.getElementById('stat-personas').textContent = '5';
+      document.getElementById('stat-songs').textContent = '10';
+      document.getElementById('stat-shares').textContent = '6';
+      showToast('Demo dataset loaded: 5 personas, 10 songs, and 6 shares.');
+    });
+
+    document.getElementById('btn-reset-demo').addEventListener('click', () => {
+      document.getElementById('stat-personas').textContent = '0';
+      document.getElementById('stat-songs').textContent = '0';
+      document.getElementById('stat-shares').textContent = '0';
+      showToast('Reset complete: all isDemo: true records removed.');
+    });
+
+    function mapPersona(btn, personaName) {
+      const input = btn.previousElementSibling;
+      const val = input.value.trim();
+      if (!val) {
+        input.focus();
+        showToast(`Enter an email or UID to map ${personaName}.`);
+        return;
+      }
+      const originalText = btn.textContent;
+      btn.textContent = 'Mapped';
+      btn.classList.add('text-status-completed', 'border-status-completed/40');
+      showToast(`${personaName} mapped to ${val}`);
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.classList.remove('text-status-completed', 'border-status-completed/40');
+      }, 2500);
+    }
+  </script>
+</body></html>

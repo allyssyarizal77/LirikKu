@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LirikKu — Sign In</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#171f33",
+            "tertiary-container": "#1abdff",
+            "status-in-progress": "#F59E0B",
+            "secondary-fixed-dim": "#c0c1ff",
+            "on-primary-fixed": "#2a1700",
+            "primary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#001e2d",
+            "surface-dim": "#0b1326",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#f59e0b",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-tint": "#ffb95f",
+            "surface-container-low": "#131b2e",
+            "on-primary-fixed-variant": "#653e00",
+            "on-secondary-container": "#b0b2ff",
+            "on-primary": "#472a00",
+            "inverse-on-surface": "#283044",
+            "on-primary-container": "#613b00",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-fixed": "#07006c",
+            "surface": "#0b1326",
+            "secondary-fixed": "#e1e0ff",
+            "on-error": "#690005",
+            "surface-container-highest": "#2d3449",
+            "on-surface-variant": "#d8c3ad",
+            "secondary": "#c0c1ff",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "background": "#0b1326",
+            "on-tertiary": "#00344a",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#7fd0ff",
+            "status-completed": "#10B981",
+            "surface-container-high": "#222a3d",
+            "on-secondary": "#1000a9",
+            "inverse-primary": "#855300",
+            "on-surface": "#dae2fd",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "tertiary": "#8fd5ff",
+            "outline": "#a08e7a",
+            "surface-bright": "#31394d",
+            "secondary-container": "#3131c0",
+            "on-tertiary-container": "#004966",
+            "primary-fixed": "#ffddb8",
+            "error-container": "#93000a",
+            "primary": "#ffc174",
+            "surface-container-lowest": "#060e20",
+            "outline-variant": "#534434",
+            "surface-variant": "#2d3449",
+            "on-background": "#dae2fd",
+            "status-draft": "#94A3B8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Manrope"],
+            "headline-md": ["Epilogue"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Epilogue"],
+            "headline-lg-mobile": ["Epilogue"],
+            "body-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "headline-sm": ["Epilogue"],
+            "headline-lg": ["Epilogue"],
+            "display-lg-mobile": ["Epilogue"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed relative overflow-x-hidden flex items-center justify-center p-margin">
+<!-- Calm deep slate-indigo atmospheric background with subtle warm amber ambient glow -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[36rem] h-[36rem] rounded-full bg-primary-container/10 blur-3xl"></div>
+<div class="absolute -bottom-40 -right-24 w-[28rem] h-[28rem] rounded-full bg-secondary-container/20 blur-3xl"></div>
+<div class="absolute top-1/3 -left-24 w-[22rem] h-[22rem] rounded-full bg-surface-container-high/40 blur-3xl"></div>
+</div>
+<!-- Centered Frosted-Glass Login Card -->
+<main class="relative z-10 w-full max-w-md">
+<div class="bg-surface-container/75 backdrop-blur-xl border border-outline-variant/40 rounded-xl shadow-2xl p-space-lg sm:p-space-xl">
+<!-- Brand Header -->
+<header class="flex flex-col items-center text-center mb-space-lg">
+<div class="w-12 h-12 rounded-xl bg-primary-container/15 border border-primary/30 flex items-center justify-center mb-space-md shadow-sm">
+<span class="material-symbols-outlined text-primary text-[26px]" data-icon="music_note" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">LirikKu</h1>
+<p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant max-w-xs">
+          One organised place for your lyrics, structure, and musical details
+        </p>
+</header>
+<!-- Primary Google Sign-In -->
+<button class="w-full flex items-center justify-center gap-space-sm bg-primary-container hover:bg-primary-fixed-dim active:scale-[0.99] text-on-primary-fixed font-label-lg text-label-lg py-3 px-4 rounded-lg shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-container" id="google-signin-btn" type="button">
+<svg aria-hidden="true" class="w-5 h-5 shrink-0" viewbox="0 0 24 24">
+<path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z" fill="currentColor"></path>
+</svg>
+<span>Sign in with Google</span>
+</button>
+<!-- Divider -->
+<div class="relative my-space-lg flex items-center" role="separator">
+<div class="flex-grow border-t border-outline-variant/40"></div>
+<span class="mx-3 shrink-0 font-label-sm text-label-sm text-on-surface-variant">or sign in with test account</span>
+<div class="flex-grow border-t border-outline-variant/40"></div>
+</div>
+<!-- Email & Password Form -->
+<form class="space-y-space-md" id="login-form" novalidate="">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="email">
+            Email address
+          </label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none" data-icon="mail">mail</span>
+<input autocomplete="email" class="w-full bg-surface-container-lowest/70 border border-outline-variant/50 rounded-lg pl-10 pr-3.5 py-2.5 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="email" name="email" placeholder="aisyah@lirikku.my" required="" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<label class="block font-label-md text-label-md text-on-surface" for="password">
+              Password
+            </label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-fixed transition-colors focus:outline-none focus:underline" href="#forgot-password">
+              Forgot password?
+            </a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none" data-icon="lock">lock</span>
+<input autocomplete="current-password" class="w-full bg-surface-container-lowest/70 border border-outline-variant/50 rounded-lg pl-10 pr-10 py-2.5 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-on-surface-variant hover:text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container transition-colors" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility" id="toggle-password-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Malaysia PDPA 2010 Privacy Notice & Required Consent -->
+<div class="bg-surface-container-low/80 border border-outline-variant/30 rounded-lg p-space-md space-y-space-sm">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Malaysia PDPA 2010 Privacy Notice</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+            Your personal profile and songwriting data are processed in accordance with the Personal Data Protection Act 2010 (PDPA) solely to provide and secure your LirikKu workspace.
+          </p>
+<label class="flex items-start gap-2.5 pt-space-xs cursor-pointer group" for="pdpa-consent">
+<input class="mt-0.5 h-4 w-4 rounded border-outline bg-surface-container-lowest text-primary-container focus:ring-primary-container focus:ring-offset-surface-container cursor-pointer" id="pdpa-consent" name="pdpa-consent" required="" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary-fixed transition-colors">
+              I agree to the Privacy Notice and consent to processing of my profile and lyrics data
+            </span>
+</label>
+</div>
+<!-- Inline Feedback Message -->
+<div class="hidden rounded-lg px-3 py-2 font-label-md text-label-md" id="form-feedback" role="alert"></div>
+<!-- Secondary Sign In Button -->
+<button class="w-full flex items-center justify-center gap-space-sm bg-surface-container-high/80 hover:bg-surface-bright border border-outline-variant/50 hover:border-primary/40 text-on-surface font-label-lg text-label-lg py-2.5 px-4 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-surface-container" type="submit">
+<span>Sign in</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Subtle Studio Footer -->
+<p class="mt-space-md text-center font-label-sm text-label-sm text-on-surface-variant/70">
+      LirikKu Songwriting Studio · Crafted for Malaysian Songwriters
+    </p>
+</main>
+<script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-password');
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const loginForm = document.getElementById('login-form');
+      const pdpaCheckbox = document.getElementById('pdpa-consent');
+      const googleBtn = document.getElementById('google-signin-btn');
+      const feedback = document.getElementById('form-feedback');
+
+      function showFeedback(message, isError) {
+        feedback.textContent = message;
+        feedback.classList.remove('hidden', 'bg-error-container/80', 'text-on-error-container', 'border', 'border-error/40', 'bg-surface-container-highest', 'text-status-completed', 'border-status-completed/40');
+        if (isError) {
+          feedback.classList.add('bg-error-container/80', 'text-on-error-container', 'border', 'border-error/40');
+        } else {
+          feedback.classList.add('bg-surface-container-highest', 'text-status-completed', 'border', 'border-status-completed/40');
+        }
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      googleBtn.addEventListener('click', function () {
+        if (!pdpaCheckbox.checked) {
+          showFeedback('Please agree to the PDPA 2010 Privacy Notice before signing in.', true);
+          pdpaCheckbox.focus();
+          return;
+        }
+        showFeedback('Redirecting to Google Sign-In...', false);
+      });
+
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!email || !password) {
+          showFeedback('Please enter both your email address and password.', true);
+          return;
+        }
+        if (!pdpaCheckbox.checked) {
+          showFeedback('Please agree to the PDPA 2010 Privacy Notice to continue.', true);
+          pdpaCheckbox.focus();
+          return;
+        }
+        showFeedback('Signing in to LirikKu Studio...', false);
+      });
+    })();
+  </script>
+</body></html>

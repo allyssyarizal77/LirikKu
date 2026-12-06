@@ -1,0 +1,415 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Neon Highway — LirikKu Songwriting Studio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#171f33",
+            "tertiary-container": "#1abdff",
+            "status-in-progress": "#F59E0B",
+            "secondary-fixed-dim": "#c0c1ff",
+            "on-primary-fixed": "#2a1700",
+            "primary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#001e2d",
+            "surface-dim": "#0b1326",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#f59e0b",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-tint": "#ffb95f",
+            "surface-container-low": "#131b2e",
+            "on-primary-fixed-variant": "#653e00",
+            "on-secondary-container": "#b0b2ff",
+            "on-primary": "#472a00",
+            "inverse-on-surface": "#283044",
+            "on-primary-container": "#613b00",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-fixed": "#07006c",
+            "surface": "#0b1326",
+            "secondary-fixed": "#e1e0ff",
+            "on-error": "#690005",
+            "surface-container-highest": "#2d3449",
+            "on-surface-variant": "#d8c3ad",
+            "secondary": "#c0c1ff",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "background": "#0b1326",
+            "on-tertiary": "#00344a",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#7fd0ff",
+            "status-completed": "#10B981",
+            "surface-container-high": "#222a3d",
+            "on-secondary": "#1000a9",
+            "inverse-primary": "#855300",
+            "on-surface": "#dae2fd",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "tertiary": "#8fd5ff",
+            "outline": "#a08e7a",
+            "surface-bright": "#31394d",
+            "secondary-container": "#3131c0",
+            "on-tertiary-container": "#004966",
+            "primary-fixed": "#ffddb8",
+            "error-container": "#93000a",
+            "primary": "#ffc174",
+            "surface-container-lowest": "#060e20",
+            "outline-variant": "#534434",
+            "surface-variant": "#2d3449",
+            "on-background": "#dae2fd",
+            "status-draft": "#94A3B8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Manrope"],
+            "headline-md": ["Epilogue"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Epilogue"],
+            "headline-lg-mobile": ["Epilogue"],
+            "body-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "headline-sm": ["Epilogue"],
+            "headline-lg": ["Epilogue"],
+            "display-lg-mobile": ["Epilogue"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(23, 31, 51, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-panel-hover:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(34, 42, 61, 0.72);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-fixed relative overflow-x-hidden">
+<!-- Ambient Studio Background Glows -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-40 -left-20 w-[520px] h-[520px] rounded-full bg-primary-container/10 blur-[120px]"></div>
+<div class="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-secondary-container/15 blur-[130px]"></div>
+<div class="absolute -bottom-40 left-1/3 w-[560px] h-[560px] rounded-full bg-tertiary-container/10 blur-[140px]"></div>
+</div>
+<div class="relative z-10 flex min-h-screen">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md border-r border-outline-variant/30 dark:border-outline-variant/30 shadow-sm dark:shadow-sm shrink-0">
+<div class="space-y-space-lg">
+<!-- Brand Header -->
+<div class="px-2 flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-on-surface dark:text-on-surface leading-none">LirikKu</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Songwriting Studio</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary transition-all duration-200 shadow-sm" type="button">
+<span>+ New Song</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container-high/70 text-primary dark:text-primary font-bold transition-all duration-200 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &quot;FILL&quot; 1;">music_note</span>
+<span class="font-label-lg text-label-lg">Songs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant transition-all duration-200 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-lg text-label-lg">Shared with me</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant transition-all duration-200 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span class="font-label-lg text-label-lg">Admin Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant transition-all duration-200 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span class="font-label-lg text-label-lg">Admin Demo Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant transition-all duration-200 hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-label-lg text-label-lg">Profile</span>
+</a>
+</nav>
+</div>
+<!-- User Footer -->
+<div class="pt-4 border-t border-outline-variant/30 flex items-center gap-3 px-2">
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant/50 shrink-0" data-alt="Portrait of Aisyah Rahman, a Malaysian female songwriter and musician in a dimly lit modern recording studio, warm amber-gold rim lighting contrasting against deep slate-indigo shadows, calm focused expression, editorial glassmorphism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDvUCebM9-rqL8RodyX6LxkQwRVSMLyEKsbJ29i7AFD0UzRBC5F2in9SnXQ4zqirogul2Hu9xwPbjvsaHaJrVyHnbaZXHp_XsdajawfDHURThF7nAv1VPaAM0nfRj3ONToJWp39-CtjrPV821v7bELtYd8QGt7G8RWVQPRMJ19yZtfeTpJ6LEqFyoQDU71oH8ioglsh-MzufvAhyN65epPAXWHfjkMo_vhKg-PqZ_r">
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Allyssya Rizal</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Pro Studio</p>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md shadow-sm dark:shadow-sm">
+<!-- Left: Mobile Brand + Search Bar -->
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<span class="md:hidden text-headline-md font-headline-md text-on-surface dark:text-on-surface font-extrabold tracking-tight">LirikKu</span>
+<div class="relative w-full hidden sm:block">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input aria-label="Search lyrics, songs, or tags" class="w-full pl-9 pr-4 py-2 rounded-lg bg-surface-container-low/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all duration-200" placeholder="Search lyrics, songs, or tags..." type="search">
+</div>
+</div>
+<!-- Right: Profile & Mobile Menu -->
+<div class="flex items-center gap-3">
+<button aria-label="Search" class="sm:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high/50 hover:text-on-surface transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant/50" data-alt="Close-up studio portrait of Aisyah Rahman, a Malaysian songwriter wearing minimalist headphones around her neck, illuminated by soft warm amber-gold studio light against a deep slate-indigo background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEpliwS4TqXPUrRRbUjDhNlRxHWyrse-SAIB8fPoGl6FKVc3uS_LMBgZXBrMwRhVyYLmALMd579Gr6NTOa20-sUeaH0hc0TCnz7hZU7E7wdEacNod9fl-ACGHwKIquHtMKIXFYsZiuL107kvHmW7YMG_wZgPgw-F_gJMUc0_g1T9qp5oHCV-q1SXuPFH-UVWYJz5QZmFqeGuEelkCpXkE1uB4Mwtw1jbAGfN-1ZKT3">
+<span class="hidden lg:inline font-label-lg text-label-lg text-on-surface">Allyssya Rizal<br></span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-6 py-6 md:px-10 md:py-8 max-w-6xl w-full mx-auto space-y-space-xl">
+<!-- Song Header -->
+<section class="space-y-space-md">
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Songs</span>
+</a>
+<div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-space-lg">
+<div class="space-y-space-sm">
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Trampoline</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-status-in-progress/15 border border-status-in-progress/30 text-status-in-progress font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>In Progress</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Pop · Language: English · Owner: Daniel Lim · Updated 1 Dec 2026, 9:14 pm
+              </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary transition-all duration-200 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Edit</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg glass-panel glass-panel-hover text-on-surface font-label-lg text-label-lg transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg glass-panel glass-panel-hover text-on-surface font-label-lg text-label-lg transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export .TXT</span>
+</button>
+<button aria-label="More options" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg glass-panel glass-panel-hover text-on-surface font-label-lg text-label-lg transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+<span>More</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Five Frosted-Glass Musical Metadata Stat Cards -->
+<section aria-label="Musical Metadata" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter">
+<div class="glass-panel glass-panel-hover rounded-xl p-space-md transition-all duration-200">
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">KEY</p>
+<p class="font-title-lg text-title-lg text-on-surface mt-1">A major</p>
+</div>
+<div class="glass-panel glass-panel-hover rounded-xl p-space-md transition-all duration-200">
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">BPM</p>
+<p class="font-title-lg text-title-lg text-on-surface mt-1">118</p>
+</div>
+<div class="glass-panel glass-panel-hover rounded-xl p-space-md transition-all duration-200">
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">TIME SIG</p>
+<p class="font-title-lg text-title-lg text-on-surface mt-1">4/4</p>
+</div>
+<div class="glass-panel glass-panel-hover rounded-xl p-space-md transition-all duration-200">
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">TEMPO</p>
+<p class="font-title-lg text-title-lg text-on-surface mt-1">Moderato</p>
+</div>
+<div class="glass-panel glass-panel-hover rounded-xl p-space-md col-span-2 sm:col-span-1 transition-all duration-200">
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">SECTIONS</p>
+<p class="font-title-lg text-title-lg text-on-surface mt-1">4</p>
+</div>
+</section>
+<!-- Tabs & Content -->
+<section class="space-y-space-lg">
+<!-- Tab Bar -->
+<div class="flex items-center justify-between border-b border-outline-variant/30">
+<div aria-label="Song Details Tabs" class="flex items-center gap-6" role="tablist">
+<button aria-selected="false" class="tab-btn pb-3 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent transition-all duration-200" data-tab="overview" role="tab" type="button">
+                Overview
+              </button>
+<button aria-selected="true" class="tab-btn pb-3 font-label-lg text-label-lg text-primary border-b-2 border-primary-container transition-all duration-200" data-tab="lyrics" role="tab" type="button">
+                Lyrics
+              </button>
+<button aria-selected="false" class="tab-btn pb-3 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent transition-all duration-200" data-tab="history" role="tab" type="button">
+                History
+              </button>
+</div>
+</div>
+<!-- Lyrics Tab Panel (Active) -->
+<div class="glass-panel rounded-xl p-space-lg md:p-space-xl space-y-space-xl" id="panel-lyrics" role="tabpanel">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-outline-variant/30">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Lyrics Preview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Read-only studio sheet · 3 sections shown</p>
+</div>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg glass-panel glass-panel-hover text-on-surface font-label-lg text-label-lg transition-all duration-200 self-start sm:self-auto" id="copy-lyrics-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="copy-icon">content_copy</span>
+<span id="copy-text">Copy Lyrics</span>
+</button>
+</div>
+<div class="space-y-space-xl max-w-2xl" id="lyrics-content">
+<!-- VERSE 1 -->
+<div class="space-y-space-sm">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container-high/80 border border-outline-variant/30 font-label-md text-label-md text-primary tracking-wider">
+                  VERSE 1
+                </span>
+<p class="font-body-lg text-body-lg text-on-surface whitespace-pre-line">Streetlights blur into ribbons of gold
+Dashboard humming a story untold
+Rain on the windshield, static on the air
+Chasing a skyline that’s almost there</p>
+</div>
+<!-- PRE-CHORUS -->
+<div class="space-y-space-sm">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-surface-container-high/80 border border-outline-variant/30 font-label-md text-label-md text-secondary tracking-wider">
+                  PRE-CHORUS
+                </span>
+<p class="font-body-lg text-body-lg text-on-surface whitespace-pre-line">Turn up the dial, let the bassline breathe
+Every mile is a weight we leave</p>
+</div>
+<!-- CHORUS -->
+<div class="space-y-space-sm">
+<span class="inline-block px-2.5 py-1 rounded-lg bg-primary-container/15 border border-primary/30 font-label-md text-label-md text-primary tracking-wider">
+                  CHORUS
+                </span>
+<p class="font-body-lg text-body-lg text-on-surface whitespace-pre-line">Out on the neon highway, burning through the night
+No looking back in the rearview light
+Hearts beating steady at a hundred and eighteen
+Living inside of a midnight dream</p>
+</div>
+</div>
+</div>
+<!-- Overview Tab Panel (Hidden by default) -->
+<div class="hidden glass-panel rounded-xl p-space-lg md:p-space-xl space-y-space-md" id="panel-overview" role="tabpanel">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Song Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              An upbeat synth-pop anthem inspired by late-night drives across Kuala Lumpur. Built around a driving 118 BPM groove in A major with layered vocal harmonies in the chorus.
+            </p>
+</div>
+<!-- History Tab Panel (Hidden by default) -->
+<div class="hidden glass-panel rounded-xl p-space-lg md:p-space-xl space-y-space-md" id="panel-history" role="tabpanel">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Revision History</h2>
+<div class="space-y-3">
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/20">
+<span class="font-body-sm text-body-sm text-on-surface">Updated Chorus vocal phrasing</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1 Dec 2026, 9:14 pm · Daniel Lim</span>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="font-body-sm text-body-sm text-on-surface">Created song &amp; set BPM to 118</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">29 Nov 2026, 4:02 pm · Daniel Lim</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = {
+      overview: document.getElementById('panel-overview'),
+      lyrics: document.getElementById('panel-lyrics'),
+      history: document.getElementById('panel-history')
+    };
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('text-primary', 'border-primary-container');
+          b.classList.add('text-on-surface-variant', 'border-transparent');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.remove('text-on-surface-variant', 'border-transparent');
+        btn.classList.add('text-primary', 'border-primary-container');
+
+        Object.keys(panels).forEach(key => {
+          panels[key].classList.toggle('hidden', key !== target);
+        });
+      });
+    });
+
+    // Copy to clipboard
+    const copyBtn = document.getElementById('copy-lyrics-btn');
+    const copyIcon = document.getElementById('copy-icon');
+    const copyText = document.getElementById('copy-text');
+    const lyricsContent = document.getElementById('lyrics-content');
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lyricsContent.innerText.trim());
+        copyIcon.textContent = 'check';
+        copyText.textContent = 'Copied!';
+        setTimeout(() => {
+          copyIcon.textContent = 'content_copy';
+          copyText.textContent = 'Copy Lyrics';
+        }, 2000);
+      } catch (err) {
+        copyText.textContent = 'Copied!';
+        setTimeout(() => {
+          copyText.textContent = 'Copy Lyrics';
+        }, 2000);
+      }
+    });
+  </script>
+
+
+</body></html>

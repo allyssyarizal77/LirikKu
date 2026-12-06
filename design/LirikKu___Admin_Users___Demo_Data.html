@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LirikKu — Admin Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#171f33",
+            "tertiary-container": "#1abdff",
+            "status-in-progress": "#F59E0B",
+            "secondary-fixed-dim": "#c0c1ff",
+            "on-primary-fixed": "#2a1700",
+            "primary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#001e2d",
+            "surface-dim": "#0b1326",
+            "on-error-container": "#ffdad6",
+            "primary-container": "#f59e0b",
+            "tertiary-fixed": "#c5e7ff",
+            "surface-tint": "#ffb95f",
+            "surface-container-low": "#131b2e",
+            "on-primary-fixed-variant": "#653e00",
+            "on-secondary-container": "#b0b2ff",
+            "on-primary": "#472a00",
+            "inverse-on-surface": "#283044",
+            "on-primary-container": "#613b00",
+            "inverse-surface": "#dae2fd",
+            "on-secondary-fixed": "#07006c",
+            "surface": "#0b1326",
+            "secondary-fixed": "#e1e0ff",
+            "on-error": "#690005",
+            "surface-container-highest": "#2d3449",
+            "on-surface-variant": "#d8c3ad",
+            "secondary": "#c0c1ff",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "background": "#0b1326",
+            "on-tertiary": "#00344a",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#7fd0ff",
+            "status-completed": "#10B981",
+            "surface-container-high": "#222a3d",
+            "on-secondary": "#1000a9",
+            "inverse-primary": "#855300",
+            "on-surface": "#dae2fd",
+            "on-tertiary-fixed-variant": "#004c6a",
+            "tertiary": "#8fd5ff",
+            "outline": "#a08e7a",
+            "surface-bright": "#31394d",
+            "secondary-container": "#3131c0",
+            "on-tertiary-container": "#004966",
+            "primary-fixed": "#ffddb8",
+            "error-container": "#93000a",
+            "primary": "#ffc174",
+            "surface-container-lowest": "#060e20",
+            "outline-variant": "#534434",
+            "surface-variant": "#2d3449",
+            "on-background": "#dae2fd",
+            "status-draft": "#94A3B8"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Manrope"],
+            "headline-md": ["Epilogue"],
+            "title-lg": ["Manrope"],
+            "display-lg": ["Epilogue"],
+            "headline-lg-mobile": ["Epilogue"],
+            "body-lg": ["Manrope"],
+            "label-md": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "label-lg": ["Manrope"],
+            "headline-sm": ["Epilogue"],
+            "headline-lg": ["Epilogue"],
+            "display-lg-mobile": ["Epilogue"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "32px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(23, 31, 51, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-panel-elevated {
+      background: rgba(34, 42, 61, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ambient-studio-bg {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(26, 189, 255, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(49, 49, 192, 0.12) 0%, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen ambient-studio-bg selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden lg:flex flex-col justify-between h-screen sticky top-0 w-64 px-4 py-6 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md border-r border-outline-variant/30 dark:border-outline-variant/30 shadow-sm dark:shadow-sm z-30 shrink-0">
+<div class="space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface leading-none">LirikKu</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant mt-1">Songwriting Studio</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg hover:bg-primary transition-all duration-200 shadow-sm" type="button">
+<span>+ New Song</span>
+</button>
+<!-- Navigation Tabs -->
+<nav aria-label="Primary Sidebar Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#songs">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+<span>Songs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#shared">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Shared with me</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container-high/70 text-primary dark:text-primary font-bold transition-all duration-200 font-label-md text-label-md" href="#admin-users">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span>Admin Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#demo-seeder">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Admin Demo Data</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 font-label-md text-label-md" href="#profile">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer User -->
+<div class="pt-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-surface-container-high/50 transition-all duration-200 cursor-pointer">
+<img class="w-9 h-9 rounded-full object-cover border border-primary/40" data-alt="Portrait of Aisyah Rahman, a Malaysian songwriter and studio administrator in her late twenties, seated in a dimly lit late-night recording studio with warm amber-gold rim lighting and deep slate-indigo shadows, wearing modern minimalist headphones around her neck." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBdM_rwNiO4Wkf4OarekE7T6r4giKZahgQ5cMto2X4BCxUV_yUTTyQKTUdTgiB_yDzdSOabmhFoGEOJg4-UTfptF0j8ptKM4HXcs-wjoXvoBrH070G7iZ4v7ZAKSb4UNkxUn5LdJ_f7aK18WVCfUoygNrMluP59wcQtU-VdyvDRafhE0mbk6cpY69jQqJJb5oz_qjCGFebdQ7a-D1PDUGMnQsmlAq3ho0GFn8fuCeE"/>
+<div class="min-w-0 flex-1">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Aisyah Rahman</p>
+<p class="font-label-sm text-label-sm text-primary truncate">Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-6 py-3 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md shadow-sm dark:shadow-sm">
+<!-- Left: Brand (Mobile) + Search Bar -->
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="flex lg:hidden items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface">LirikKu</span>
+</div>
+<div class="relative flex-1 max-w-md hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200" placeholder="Search studio workspace..." type="text"/>
+</div>
+</div>
+<!-- Right: Studio Status & Profile -->
+<div class="flex items-center gap-4">
+<span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high/80 text-status-completed font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-status-completed"></span>
+            Studio Online
+          </span>
+<button aria-label="Notifications" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high/50 hover:text-on-surface transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant/50" data-alt="Portrait of Aisyah Rahman, a Malaysian songwriter and studio administrator in her late twenties, seated in a dimly lit late-night recording studio with warm amber-gold rim lighting and deep slate-indigo shadows, wearing modern minimalist headphones around her neck." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYi-FLnxAmuFMPMzlPea6CtfS5htjQYF0fX6fE1uLa6Ba5bLsebmvVTinxBaulGZ8v60C9Yve7bmoAYVNoexy4fJJkuqHyh_UBrIyusN8sVRvuUVZAa803AqBHPq0_PBaBCMlzRgqP71teMhSEwbS5Z1UMytOXF2lL3k-Xaq4ESmwHGQa5o3sPQomPR4YfpjIO5PZOuFD7uvLvXfzJZz6gkrVUDn2t1khZSpczRtjv"/>
+<span class="hidden md:block font-label-lg text-label-lg text-on-surface">Aisyah Rahman</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-8 pb-24 lg:pb-12">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-primary-container/15 text-primary font-label-md text-label-md mb-2">
+<span class="material-symbols-outlined text-[16px]">shield_person</span>
+<span>Studio Administration</span>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Admin Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage songwriter roles, account access, and demo studio datasets.</p>
+</div>
+<div class="hidden items-center gap-2 px-4 py-2.5 rounded-xl glass-panel-elevated text-status-completed font-label-md text-label-md shadow-lg" id="admin-toast">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span id="admin-toast-text">Changes saved.</span>
+</div>
+</div>
+<!-- Section 1: User Management -->
+<section class="glass-panel rounded-xl p-6 shadow-lg space-y-5" id="admin-users">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">User Management</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">5 studio members · Control permissions and active workspace access.</p>
+</div>
+<!-- Table Search Bar -->
+<div class="relative w-full md:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-4 py-2 rounded-lg bg-surface-container-low/90 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200" id="user-search-input" placeholder="Filter by name or role..." type="text"/>
+</div>
+</div>
+<!-- Responsive Table -->
+<div class="overflow-x-auto rounded-lg border border-outline-variant/30 bg-surface-container-low/40">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 bg-surface-container/60">
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">Member</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">Role</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant text-right">Access Toggle</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20" id="user-table-body">
+<!-- Row 1: Aisyah Rahman -->
+<tr class="user-row hover:bg-surface-container-high/30 transition-colors duration-150" data-name="Aisyah Rahman" data-role="Admin">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container/20 border border-primary/40 flex items-center justify-center font-label-lg text-label-lg text-primary shrink-0">AR</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Aisyah Rahman</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">aisyah@lirikku.studio</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<select aria-label="Role for Aisyah Rahman" class="role-select rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface px-3 py-1.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+<option selected="" value="Admin">Admin</option>
+<option value="Songwriter">Songwriter</option>
+<option value="Collaborator">Collaborator</option>
+<option value="Viewer">Viewer</option>
+</select>
+</td>
+<td class="py-3.5 px-4">
+<span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-completed/15 text-status-completed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="status-text">Active</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-checked="true" aria-label="Toggle status for Aisyah Rahman" class="status-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow transition duration-200 translate-x-5"></span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Daniel Lim -->
+<tr class="user-row hover:bg-surface-container-high/30 transition-colors duration-150" data-name="Daniel Lim" data-role="Songwriter">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container/30 border border-secondary/30 flex items-center justify-center font-label-lg text-label-lg text-secondary shrink-0">DL</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Daniel Lim</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">daniel.lim@lirikku.studio</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<select aria-label="Role for Daniel Lim" class="role-select rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface px-3 py-1.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+<option value="Admin">Admin</option>
+<option selected="" value="Songwriter">Songwriter</option>
+<option value="Collaborator">Collaborator</option>
+<option value="Viewer">Viewer</option>
+</select>
+</td>
+<td class="py-3.5 px-4">
+<span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-completed/15 text-status-completed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="status-text">Active</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-checked="true" aria-label="Toggle status for Daniel Lim" class="status-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow transition duration-200 translate-x-5"></span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Priya Nair -->
+<tr class="user-row hover:bg-surface-container-high/30 transition-colors duration-150" data-name="Priya Nair" data-role="Songwriter">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-container/20 border border-tertiary/30 flex items-center justify-center font-label-lg text-label-lg text-tertiary shrink-0">PN</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Priya Nair</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">priya.nair@lirikku.studio</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<select aria-label="Role for Priya Nair" class="role-select rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface px-3 py-1.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+<option value="Admin">Admin</option>
+<option selected="" value="Songwriter">Songwriter</option>
+<option value="Collaborator">Collaborator</option>
+<option value="Viewer">Viewer</option>
+</select>
+</td>
+<td class="py-3.5 px-4">
+<span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-completed/15 text-status-completed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="status-text">Active</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-checked="true" aria-label="Toggle status for Priya Nair" class="status-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow transition duration-200 translate-x-5"></span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Farid Ismail -->
+<tr class="user-row hover:bg-surface-container-high/30 transition-colors duration-150" data-name="Farid Ismail" data-role="Collaborator">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container/15 border border-outline-variant/50 flex items-center justify-center font-label-lg text-label-lg text-primary shrink-0">FI</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Farid Ismail</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">farid.ismail@lirikku.studio</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<select aria-label="Role for Farid Ismail" class="role-select rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface px-3 py-1.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+<option value="Admin">Admin</option>
+<option value="Songwriter">Songwriter</option>
+<option selected="" value="Collaborator">Collaborator</option>
+<option value="Viewer">Viewer</option>
+</select>
+</td>
+<td class="py-3.5 px-4">
+<span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-completed/15 text-status-completed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="status-text">Active</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-checked="true" aria-label="Toggle status for Farid Ismail" class="status-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow transition duration-200 translate-x-5"></span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Mei Ling Tan -->
+<tr class="user-row hover:bg-surface-container-high/30 transition-colors duration-150" data-name="Mei Ling Tan" data-role="Viewer">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest border border-outline-variant/50 flex items-center justify-center font-label-lg text-label-lg text-on-surface-variant shrink-0">MT</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Mei Ling Tan</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">meiling.tan@lirikku.studio</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<select aria-label="Role for Mei Ling Tan" class="role-select rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface px-3 py-1.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+<option value="Admin">Admin</option>
+<option value="Songwriter">Songwriter</option>
+<option value="Collaborator">Collaborator</option>
+<option selected="" value="Viewer">Viewer</option>
+</select>
+</td>
+<td class="py-3.5 px-4">
+<span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-completed/15 text-status-completed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span class="status-text">Active</span>
+</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button aria-checked="true" aria-label="Toggle status for Mei Ling Tan" class="status-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow transition duration-200 translate-x-5"></span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Section 2: Demo Data Seeder -->
+<section class="glass-panel rounded-xl p-6 shadow-lg space-y-6" id="demo-seeder">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="space-y-2 max-w-2xl">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[22px]">database</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Demo Data Seeder</h2>
+<span class="px-2 py-0.5 rounded-md bg-surface-container-high text-primary font-label-sm text-label-sm border border-primary/25">isDemo: true</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Populate the studio with <strong class="text-on-surface">5 demo personas</strong> (Aisyah Rahman, Daniel Lim, Priya Nair, Farid Ismail, Mei Ling Tan) and <strong class="text-on-surface">10 demo songs</strong> tagged with <code class="px-1.5 py-0.5 rounded bg-surface-container-low text-primary font-label-sm">isDemo: true</code> for safe testing and onboarding.
+              </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg hover:bg-primary transition-all duration-200 shadow-sm" id="btn-load-demo" type="button">
+<span class="material-symbols-outlined text-[18px]">cloud_download</span>
+<span>Load demo data</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-transparent border border-error/60 text-error font-label-lg text-label-lg hover:bg-error-container/30 transition-all duration-200" id="btn-reset-demo" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset demo data</span>
+</button>
+</div>
+</div>
+<!-- Helper Row: Map persona to real account -->
+<div class="pt-5 border-t border-outline-variant/30">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low/60 border border-outline-variant/30">
+<div class="flex items-start sm:items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-[20px] mt-0.5 sm:mt-0">link</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Map persona to real account</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reassign demo song ownership to an authenticated studio member.</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<select aria-label="Select demo persona" class="rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface px-3 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="persona-select">
+<option value="Aisyah Rahman">Persona: Aisyah Rahman</option>
+<option value="Daniel Lim">Persona: Daniel Lim</option>
+<option value="Priya Nair">Persona: Priya Nair</option>
+<option value="Farid Ismail">Persona: Farid Ismail</option>
+<option value="Mei Ling Tan">Persona: Mei Ling Tan</option>
+</select>
+<input class="rounded-lg bg-surface-container-high/80 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant/60 px-3 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="real-account-input" placeholder="real.member@lirikku.studio" type="email"/>
+<button class="px-4 py-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md border border-outline-variant/40 transition-all duration-200 whitespace-nowrap" id="btn-map-persona" type="button">
+                  Map Account
+                </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Mobile BottomNavBar -->
+<nav aria-label="Mobile Bottom Navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 flex items-center justify-around px-2 py-2 bg-surface-container/85 backdrop-blur-md shadow-lg">
+<a class="flex flex-col items-center gap-1 px-3 py-1 text-on-surface-variant font-label-sm text-label-sm" href="#songs">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+<span>Songs</span>
+</a>
+<a class="flex flex-col items-center gap-1 px-3 py-1 text-on-surface-variant font-label-sm text-label-sm" href="#shared">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Shared</span>
+</a>
+<a class="flex flex-col items-center gap-1 px-3 py-1 text-primary font-bold font-label-sm text-label-sm" href="#admin-users">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+<a class="flex flex-col items-center gap-1 px-3 py-1 text-on-surface-variant font-label-sm text-label-sm" href="#demo-seeder">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span>Demo</span>
+</a>
+<a class="flex flex-col items-center gap-1 px-3 py-1 text-on-surface-variant font-label-sm text-label-sm" href="#profile">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span>Profile</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const toast = document.getElementById('admin-toast');
+      const toastText = document.getElementById('admin-toast-text');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('inline-flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('inline-flex');
+        }, 3000);
+      }
+
+      // User Management Search Filter
+      const searchInput = document.getElementById('user-search-input');
+      const rows = document.querySelectorAll('.user-row');
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        rows.forEach((row) => {
+          const name = row.dataset.name.toLowerCase();
+          const role = row.querySelector('.role-select').value.toLowerCase();
+          row.style.display = (name.includes(query) || role.includes(query)) ? '' : 'none';
+        });
+      });
+
+      // Role Dropdown Change
+      document.querySelectorAll('.role-select').forEach((select) => {
+        select.addEventListener('change', (e) => {
+          const row = e.target.closest('.user-row');
+          const name = row.dataset.name;
+          showToast(`${name} role updated to ${e.target.value}`);
+        });
+      });
+
+      // Active / Disabled Status Toggle
+      document.querySelectorAll('.status-toggle').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+          const isChecked = toggle.getAttribute('aria-checked') === 'true';
+          const nextState = !isChecked;
+          toggle.setAttribute('aria-checked', String(nextState));
+
+          const knob = toggle.querySelector('.toggle-knob');
+          const row = toggle.closest('.user-row');
+          const badge = row.querySelector('.status-badge');
+          const statusText = row.querySelector('.status-text');
+          const icon = badge.querySelector('.material-symbols-outlined');
+
+          if (nextState) {
+            toggle.classList.remove('bg-surface-container-highest');
+            toggle.classList.add('bg-primary-container');
+            knob.classList.add('translate-x-5');
+            knob.classList.remove('translate-x-0');
+
+            badge.classList.remove('bg-status-draft/15', 'text-status-draft');
+            badge.classList.add('bg-status-completed/15', 'text-status-completed');
+            icon.textContent = 'check_circle';
+            statusText.textContent = 'Active';
+          } else {
+            toggle.classList.remove('bg-primary-container');
+            toggle.classList.add('bg-surface-container-highest');
+            knob.classList.remove('translate-x-5');
+            knob.classList.add('translate-x-0');
+
+            badge.classList.remove('bg-status-completed/15', 'text-status-completed');
+            badge.classList.add('bg-status-draft/15', 'text-status-draft');
+            icon.textContent = 'block';
+            statusText.textContent = 'Disabled';
+          }
+
+          showToast(`${row.dataset.name} is now ${nextState ? 'Active' : 'Disabled'}`);
+        });
+      });
+
+      // Demo Data Seeder Actions
+      document.getElementById('btn-load-demo').addEventListener('click', () => {
+        showToast('Loaded 5 demo personas & 10 demo songs (isDemo: true)');
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        showToast('Demo dataset reset to clean studio state');
+      });
+
+      document.getElementById('btn-map-persona').addEventListener('click', () => {
+        const persona = document.getElementById('persona-select').value;
+        const email = document.getElementById('real-account-input').value.trim() || 'authenticated account';
+        showToast(`Mapped ${persona} to ${email}`);
+      });
+    })();
+  </script>
+</body></html>
